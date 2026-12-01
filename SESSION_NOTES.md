@@ -21,7 +21,7 @@
 - Restore the 18 Nov media filter behaviour on top of the mosaic (decision 1). Wording changes go to David as drafts first (decision 2). Motion policy as written in CLAUDE.md (decision 3).
 
 ## 4. Open findings
-- S11, S13, P7 and P11 applied with David's wording. The About intro says "Associate Professor of Public Policy" at David's request; CLAUDE.md records the exception.
+- S11, S13, P7 and P11 applied with David's wording. The About intro uses "Associate Professor of Public Policy", which is now the site-wide title (PR #40, merged into this branch).
 - P16: `about-office.jpg` is 1200 px wide, so the banner is soft on 2× screens. A larger original is needed.
 - Rejected: P15, font subsetting (the OFL reserved name, see assets/fonts/README.md); P14's "a verb on every row" (the title is the link); P5's clocks story in both the wire and a tile (the data picks it).
 

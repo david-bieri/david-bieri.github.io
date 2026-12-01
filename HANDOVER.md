@@ -4,7 +4,7 @@ Read `CLAUDE.md` first (conventions, media database, coverage band, clips). This
 
 ## Where things stand (18 Nov 2026, after PRs #26–#30)
 - **Live at https://www.david-bieri.com** (GitHub Pages, branch `main`, root). `CNAME` = `www.david-bieri.com`. The bare `david-bieri.com` points at GitHub Pages, and GitHub 301-redirects it to www. HTTPS (Let's Encrypt, valid to 16 Feb 2027) covers both names. Keep www canonical, and don't add apex records in the Bluehost zone.
-- **Title:** "Associate Professor of Urban Affairs" everywhere (see CLAUDE.md).
+- **Title:** "Associate Professor of Public Policy" on the site (changed 1 Dec 2026 for the Knowledge Panel; see CLAUDE.md). The CV still says Urban Affairs until Overleaf is updated.
 - **Design review (18 Nov, PRs #26–#29):** Impeccable, Motion and the taste skill reviewed the site; the must-fix, should-fix and polish groups are merged. CLAUDE.md records the conventions that came out of it (phone filter layout, reserved heights, no eyebrow labels, 14px floor for small text on phones, skills precedence). The report lives in the Claude session that ran it; its 32 findings are closed except the weak headlines below.
 - **Follow-ups (PR #30):** skip links, theme-color, the 404 shell, sitemap dates, pushState filters, whole-page search, "Clear filters", DOIs in `publications.js`, the widened `check_pages.py`.
 - **CV:** `cv/CV_DSBieri.tex` mirrors Overleaf, which is the ground truth. The PDF `assets/docs/CV_DSBieri.pdf` was compiled 18 Nov (19 pp.). `cv/media_section.tex` is generated and lists the two most recent years.
