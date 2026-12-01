@@ -53,6 +53,7 @@ p, li { text-wrap: pretty; } /* no single-word last lines where the browser supp
 :root { accent-color: var(--red); }
 .skip { position: absolute; left: 16px; top: -100px; z-index: 30; font-family: var(--sans); font-size: .92rem; font-weight: 600; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 3px; text-decoration: none; }
 .skip:focus { top: 8px; }
+.skip:hover, .skip:focus { color: var(--paper); } /* a:hover would otherwise paint ink on the ink ground */
 .pub .doi { font-family: var(--sans); font-size: .82rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-height: 500px) { header.site-head .wrap { min-height: 48px; } header.site-head .nav { top: 48px; } } /* phones in landscape */
@@ -366,6 +367,9 @@ button.btn.ghost { border: 1px solid var(--ink); }
 .arc-do:hover { text-decoration: underline; }
 .arc-empty { padding: 24px 0; color: var(--ink-2); font-family: var(--sans); }
 .arc-empty .mb-clear { margin-left: 0; }
+.arc-more-p { margin: 0; padding: 18px 0 8px; border-top: 1px solid var(--rule); }
+.arc-more { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--ink-3); border-radius: 3px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+.arc-more:hover { background: var(--paper-2); }
 @media (max-width: 640px) {
   .arc-row { grid-template-columns: 1fr; gap: 4px; }
   .arc-k { flex-direction: row; align-items: center; gap: 10px; text-align: left; white-space: normal; margin-top: 4px; }
