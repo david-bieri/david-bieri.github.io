@@ -11,7 +11,9 @@
 - ✓ Found while fixing: 12 publications.js links to `legacy/docs/*.pdf` were 404 on the live site. They are now an unlinked `legacy:` field.
 
 ## 2. Pending dispatch
-- **bieri-ai:** apply `webdev-design-review-smoke.patch` (design-review 1.2.0, cross-browser-smoke-test 1.3.0; sent to David 1 Dec). This session could not attach the bieri-ai repo.
+- **bieri-ai:** merge branch `claude/webdev-3.2.0-smoke-design-review` (webdev 3.2.0: cross-browser-smoke-test 1.3.0, design-review 1.2.0; checks pass). The session was not allowed to push to main.
+- **Legacy PDFs:** add `MSFF_PSELab_v0.pdf` and `RegulatorySpaceFlowFundsHierarchy_Bieri_HGMF.pdf` to `assets/docs/` by hand (over the Drive connector's 10 MB limit; both are in the Drive folder the other ten came from), then rename their `legacy:` keys to `url`.
+- **About banner (P16):** on hold (David, 1 Dec).
 - **GitHub:** open a PR (or one per group) from `claude/epic-hypatia-jycc60` to main, once David agrees.
 - **Phone:** the device checklist in the report (iOS search zoom, one-tap band, chip strip, swipe-back, lightbox player with VoiceOver).
 
@@ -19,13 +21,13 @@
 - Restore the 18 Nov media filter behaviour on top of the mosaic (decision 1). Wording changes go to David as drafts first (decision 2). Motion policy as written in CLAUDE.md (decision 3).
 
 ## 4. Open findings
-- S13, P7, P11 applied with David's wording (commit a2b5695). S11 (home "In the news" lede): alternatives sent, awaiting a choice.
+- S11, S13, P7 and P11 applied with David's wording. The About intro says "Associate Professor of Public Policy" at David's request; CLAUDE.md records the exception.
 - P16: `about-office.jpg` is 1200 px wide, so the banner is soft on 2× screens. A larger original is needed.
 - Rejected: P15, font subsetting (the OFL reserved name, see assets/fonts/README.md); P14's "a verb on every row" (the title is the link); P5's clocks story in both the wire and a tile (the data picks it).
 
 ## 5. Open questions (David)
 1. Resolved: three CJRES papers (2009, 2023, 2026, all published); research.html and publications.js updated.
-2. Migrate the 12 legacy PDFs (legacy/README.md). The old host serves nothing now, so the files have to come from David's own copies.
+2. Legacy PDFs: 10 of 12 migrated to assets/docs/ from Google Drive on 1 Dec; two remain (see §2).
 
 ---
 
