@@ -338,7 +338,7 @@ def arc_years(items):
         if not years or years[-1][0] != y:
             years.append((y, []))
         years[-1][1].append(m)
-    open_set = {y for y, _ in years[:2]}
+    open_set = {y for y, _ in years[:1]}  # without JS only the latest year is open; site.js cuts the list at 25 rows
     out = []
     for y, rows in years:
         n = len(rows)
