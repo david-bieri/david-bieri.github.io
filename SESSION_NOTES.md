@@ -1,3 +1,33 @@
+# Session notes — 1 Dec 2026 (design review of the live site and fixes)
+
+**Topic:** webdev:design-review over www.david-bieri.com with Impeccable 4.12.1 and review-animations (cdc447a), then must, should and polish fixes. Report: https://claude.ai/artifact/EkNLdDLPb9iSLtaUUNmzMa (46 findings: 4 must, 17 should, 25 polish).
+**Branch:** `claude/epic-hypatia-jycc60`, four commits on top of main (vendor, must, should, polish), pushed. No PR opened yet.
+
+## 1. Completed
+- ✓ Critics vendored and pinned in `.claude/skills/SOURCES.md`; the cloud environment allows www.david-bieri.com, david-bieri.com and david-bieri.github.io.
+- ✓ media.html back to the 18 Nov behaviour, which the On-air mosaic (845bbc2) had dropped: hash state, Back undoes one step, Clear filters at two filters, pressed chip first on phones, archive cut at 25 rows. check_pages.py now asserts all of it.
+- ✓ Keyboard: the lightbox player and inline Play take focus; the background is inert while the lightbox is open.
+- ✓ All findings fixed except those in §4 and §5. `<main id="content">` on every page; chips use TOPIC_LABELS; images in AVIF/WebP; motion policy in CLAUDE.md.
+- ✓ Found while fixing: 12 publications.js links to `legacy/docs/*.pdf` were 404 on the live site. They are now an unlinked `legacy:` field.
+
+## 2. Pending dispatch
+- **GitHub:** open a PR (or one per group) from `claude/epic-hypatia-jycc60` to main, once David agrees.
+- **Phone:** the device checklist in the report (iOS search zoom, one-tap band, chip strip, swipe-back, lightbox player with VoiceOver).
+
+## 3. Decisions (1 Dec 2026)
+- Restore the 18 Nov media filter behaviour on top of the mosaic (decision 1). Wording changes go to David as drafts first (decision 2). Motion policy as written in CLAUDE.md (decision 3).
+
+## 4. Open findings
+- S11, S13 (intro trim), P7, P11: wording drafts sent to David, not applied.
+- P16: `about-office.jpg` is 1200 px wide, so the banner is soft on 2× screens. A larger original is needed.
+- Rejected: P15, font subsetting (the OFL reserved name, see assets/fonts/README.md); P14's "a verb on every row" (the title is the link); P5's clocks story in both the wire and a tile (the data picks it).
+
+## 5. Open questions (David)
+1. research.html cites CJRES "(2009; 2024; 'Carriers of History', in revision)", but publications.js has 2023 (Schumpeter's Gesetz and Gestalt) and the Carriers paper as forthcoming 2026 (doi 10.1093/cjres/rsaf052). Which is right?
+2. Migrate the 12 legacy PDFs (legacy/README.md). The old host serves nothing now, so the files have to come from David's own copies.
+
+---
+
 # Session notes — 18 Nov 2026, evening (On-air mosaic merged, repo tidy)
 
 **Last session:** 2026-11-18
