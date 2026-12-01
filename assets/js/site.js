@@ -394,9 +394,14 @@
     if (sel) {
       pubs.innerHTML = items.sort(function (a, b) { return b.year - a.year; }).map(pub).join("");
     } else {
-      pubs.innerHTML = order.map(function (k) {
-        var g = items.filter(function (p) { return p.kind === k; }).sort(function (a, b) { return b.year - a.year; });
-        return g.length ? '<section class="pubgroup"><h2>' + KL[k] + '</h2>' + g.map(pub).join("") + '</section>' : '';
+      var groups = order.map(function (k) {
+        return [k, items.filter(function (p) { return p.kind === k; }).sort(function (a, b) { return b.year - a.year; })];
+      }).filter(function (x) { return x[1].length; });
+      /* A jump line to each group: the full list is long */
+      pubs.innerHTML = '<nav class="pub-jump meta" aria-label="Publication types">' + groups.map(function (x) {
+        return '<a href="#pub-' + x[0] + '">' + KL[x[0]] + '</a> <span class="n">' + x[1].length + '</span>';
+      }).join(' · ') + '</nav>' + groups.map(function (x) {
+        return '<section class="pubgroup" id="pub-' + x[0] + '"><h2>' + KL[x[0]] + '</h2>' + x[1].map(pub).join("") + '</section>';
       }).join("");
     }
   }
