@@ -4,11 +4,16 @@ Copied into the repo so every session (cloud or local) uses the same versions. T
 
 | Skill | Version | Source |
 |---|---|---|
-| `impeccable` | 4.8.0 (commit 687bc38) | https://github.com/pbakaus/impeccable — `.claude/skills/impeccable` |
+| `impeccable` | 4.12.1 (commit be9e260) | https://github.com/pbakaus/impeccable — `.claude/skills/impeccable` |
 | `motion` (+ `.claude/agents/motion-reviewer.md`) | motion-ai 14.2.0 | https://github.com/motiondivision/ai-kit — npm `motion-ai`, `content/` |
+| `review-animations` | commit cdc447a (29 Nov 2026) | https://github.com/emilkowalski/skills — `skills/review-animations` (+ upstream `LICENSE`) |
 | `design-taste-frontend` | tasteskill 2.5.1 (commit f6b7657, 7 Nov 2026) | https://github.com/Leonxlnx/taste-skill — `skills/taste-skill`, slimmed: see below |
 
-All three are licensed by their authors (Impeccable: Apache 2.0, Motion AI Kit: MIT, tasteskill: MIT, licence file in its folder).
+All four are licensed by their authors (Impeccable: Apache 2.0, Motion AI Kit: MIT, tasteskill: MIT, review-animations: MIT; licence file in each folder).
+
+## review-animations: how it runs here
+
+A critic only: upstream sets `disable-model-invocation`, so it runs only when called by name (`/review-animations`), on every file with transitions or keyframes. It defaults to flagging and treats motion that merely works as a regression; triage its findings against CLAUDE.md, which keeps motion minimal, and reject "add motion" advice. Its sibling `animate` (same repo and commit) is the builder for accepted motion fixes and is vendored only when a fix needs it. Impeccable's build verbs (`bolder`, `overdrive`, `colorize`) are not run during a review.
 
 ## design-taste-frontend: what was left out, and how to run it
 
