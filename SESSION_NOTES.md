@@ -15,7 +15,8 @@
 - **Legacy PDFs:** add `MSFF_PSELab_v0.pdf` and `RegulatorySpaceFlowFundsHierarchy_Bieri_HGMF.pdf` to `assets/docs/` by hand (over the Drive connector's 10 MB limit; both are in the Drive folder the other ten came from), then rename their `legacy:` keys to `url`.
 - **About banner (P16):** on hold (David, 1 Dec).
 - **GitHub:** open a PR (or one per group) from `claude/epic-hypatia-jycc60` to main, once David agrees.
-- **Phone:** the device checklist in the report (iOS search zoom, one-tap band, chip strip, swipe-back, lightbox player with VoiceOver).
+- **Phone:** the checklist passed in Chromium emulation of iPhone 13 and Pixel 7 on 1 Dec (search at 16 px, so no zoom; one-tap band filter; pressed chip first with the fade; Back; player fits and takes focus; theme-color matches paper in both themes; no horizontal scroll in landscape; archive targets at least 44 px). Still needs a real device: Safari zoom and swipe-back, the YouTube player inline and fullscreen, VoiceOver and TalkBack.
+- **After merge:** run `smoke.mjs` (webdev 3.2.0) against www.david-bieri.com; expect a pass apart from the two PDFs still to upload.
 
 ## 3. Decisions (1 Dec 2026)
 - Restore the 18 Nov media filter behaviour on top of the mosaic (decision 1). Wording changes go to David as drafts first (decision 2). Motion policy as written in CLAUDE.md (decision 3).
