@@ -16,7 +16,7 @@ window.PUBS = [
   { kind: "article", year: 2023, title: "National expenditures on local amenities", doi: "10.1016/j.jeem.2022.102726", authors: "with Nicolai V. Kuminoff and Jaren C. Pope",
     venue: "Journal of Environmental Economics and Management, 117", selected: true,
     url: "https://doi.org/10.1016/j.jeem.2022.102726" },
-  { kind: "article", year: 2023, title: "Schumpeter's Gesetz and Gestalt in space: exploring evolutionary economic geographies of money and finance", doi: "10.1093/cjres/rsad025",
+  { kind: "article", year: 2023, title: "Schumpeter’s Gesetz and Gestalt in space: exploring evolutionary economic geographies of money and finance", doi: "10.1093/cjres/rsad025",
     venue: "Cambridge Journal of Regions, Economy and Society, 16(3), 561–586", note: "CJRES Best Paper Award 2023.", selected: true,
     url: "https://econpapers.repec.org/RAS/pbi53.htm" },
   { kind: "article", year: 2017, title: "Managing “cataclysmic money”: how financial regulation matters for the future of U.S. housing policy", doi: "10.1080/10511482.2017.1298211",
