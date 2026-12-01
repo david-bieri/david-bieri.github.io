@@ -10,7 +10,7 @@ window.PUBS = [
 
   // Peer-reviewed articles
   { kind: "article", year: 2026, title: "Regions, regulation and the ‘carriers of history’: how financial lock-in transformed the American South twice", doi: "10.1093/cjres/rsaf052",
-    venue: "Cambridge Journal of Regions, Economy and Society, forthcoming" },
+    venue: "Cambridge Journal of Regions, Economy and Society" },
   { kind: "article", year: 2019, title: "Amenities, affordability, and housing vouchers", doi: "10.1111/jors.12400", authors: "with Casey Dawkins",
     venue: "Journal of Regional Science, 59(1), 56–82" },
   { kind: "article", year: 2023, title: "National expenditures on local amenities", doi: "10.1016/j.jeem.2022.102726", authors: "with Nicolai V. Kuminoff and Jaren C. Pope",
