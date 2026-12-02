@@ -1,3 +1,37 @@
+# Session notes — 1 Dec 2026 (design review of the live site and fixes)
+
+**Topic:** webdev:design-review over www.david-bieri.com with Impeccable 4.12.1 and review-animations (cdc447a), then must, should and polish fixes. Report: https://claude.ai/artifact/EkNLdDLPb9iSLtaUUNmzMa (46 findings: 4 must, 17 should, 25 polish).
+**Branch:** `claude/epic-hypatia-jycc60`, four commits on top of main (vendor, must, should, polish), pushed. No PR opened yet.
+
+## 1. Completed
+- ✓ Critics vendored and pinned in `.claude/skills/SOURCES.md`; the cloud environment allows www.david-bieri.com, david-bieri.com and david-bieri.github.io.
+- ✓ media.html back to the 18 Nov behaviour, which the On-air mosaic (845bbc2) had dropped: hash state, Back undoes one step, Clear filters at two filters, pressed chip first on phones, archive cut at 25 rows. check_pages.py now asserts all of it.
+- ✓ Keyboard: the lightbox player and inline Play take focus; the background is inert while the lightbox is open.
+- ✓ All findings fixed except those in §4 and §5. `<main id="content">` on every page; chips use TOPIC_LABELS; images in AVIF/WebP; motion policy in CLAUDE.md.
+- ✓ Found while fixing: 12 publications.js links to `legacy/docs/*.pdf` were 404 on the live site. They are now an unlinked `legacy:` field.
+
+## 2. Pending dispatch
+- **bieri-ai:** merge branch `claude/webdev-3.2.0-smoke-design-review` (webdev 3.2.0: cross-browser-smoke-test 1.3.0, design-review 1.2.0; checks pass). The session was not allowed to push to main.
+- **Legacy PDFs:** add `MSFF_PSELab_v0.pdf` and `RegulatorySpaceFlowFundsHierarchy_Bieri_HGMF.pdf` to `assets/docs/` by hand (over the Drive connector's 10 MB limit; both are in the Drive folder the other ten came from), then rename their `legacy:` keys to `url`.
+- **About banner (P16):** on hold (David, 1 Dec).
+- **GitHub:** open a PR (or one per group) from `claude/epic-hypatia-jycc60` to main, once David agrees.
+- **Phone:** the checklist passed in Chromium emulation of iPhone 13 and Pixel 7 on 1 Dec (search at 16 px, so no zoom; one-tap band filter; pressed chip first with the fade; Back; player fits and takes focus; theme-color matches paper in both themes; no horizontal scroll in landscape; archive targets at least 44 px). Still needs a real device: Safari zoom and swipe-back, the YouTube player inline and fullscreen, VoiceOver and TalkBack.
+- **After merge:** run `smoke.mjs` (webdev 3.2.0) against www.david-bieri.com; expect a pass apart from the two PDFs still to upload.
+
+## 3. Decisions (1 Dec 2026)
+- Restore the 18 Nov media filter behaviour on top of the mosaic (decision 1). Wording changes go to David as drafts first (decision 2). Motion policy as written in CLAUDE.md (decision 3).
+
+## 4. Open findings
+- S11, S13, P7 and P11 applied with David's wording. The About intro uses "Associate Professor of Public Policy", which is now the site-wide title (PR #40, merged into this branch).
+- P16: `about-office.jpg` is 1200 px wide, so the banner is soft on 2× screens. A larger original is needed.
+- Rejected: P15, font subsetting (the OFL reserved name, see assets/fonts/README.md); P14's "a verb on every row" (the title is the link); P5's clocks story in both the wire and a tile (the data picks it).
+
+## 5. Open questions (David)
+1. Resolved: three CJRES papers (2009, 2023, 2026, all published); research.html and publications.js updated.
+2. Legacy PDFs: 10 of 12 migrated to assets/docs/ from Google Drive on 1 Dec; two remain (see §2).
+
+---
+
 # Session notes — 18 Nov 2026, evening (On-air mosaic merged, repo tidy)
 
 **Last session:** 2026-11-18

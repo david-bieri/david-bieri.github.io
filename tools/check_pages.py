@@ -57,15 +57,17 @@ async def check(browser, page, width, height):
     for e in errors: print("       console:", e[:160])
 
 async def click_test(browser):
-    """media.html on a phone: the filter bar drives the page, the URL query tracks it, and a tile opens
-    and closes the lightbox."""
+    """media.html on a phone: the filter bar drives the page, the hash tracks it, Back undoes one step,
+    Clear filters shows at two filters, the archive is cut at 25 rows, and a tile opens and closes the lightbox."""
     global failures
     ctx = await browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     pg = await ctx.new_page()
     await pg.goto(f"{BASE}/media.html", wait_until="networkidle")
-    state = ("() => ({q: location.search, status: document.getElementById('mb-status').textContent, "
+    state = ("() => ({h: location.hash, q: location.search, status: document.getElementById('mb-status').textContent, "
              "pressed: [...document.querySelectorAll('.mb-chip[aria-pressed=true], .mb-segbtn[aria-pressed=true]')].map(c => c.textContent.trim()), "
-             "tiles: document.querySelectorAll('#tv-mosaic .tv-tile').length, "
+             "firstChip: document.querySelector('.mb-chips [data-topic]:nth-child(2)').textContent.trim(), "
+             "clear: !!document.querySelector('#mb-status .mb-clear'), rows: document.querySelectorAll('#arc .arc-row').length, "
+             "more: !!document.querySelector('#arc .arc-more'), "
              "lbOpen: !document.getElementById('lightbox').hidden})")
     def num(s):
         return int(s.split()[0]) if s and s.split() else -1
@@ -74,22 +76,29 @@ async def click_test(browser):
         if not cond:
             failures += 1
             print(f"FAIL click: {what}  -> {s}")
-    await pg.get_by_role("button", name="Housing", exact=True).click(); await pg.wait_for_timeout(250)
-    s = await pg.evaluate(state); expect("topic=housing" in s["q"] and " of " in s["status"] and "Housing" in s["pressed"], "Housing topic", s)
+    s0 = await pg.evaluate(state); expect(s0["rows"] == 25 and s0["more"] and not s0["clear"], "archive cut at 25 rows with Show all", s0)
+    await pg.locator(".mb-chips [data-topic=housing]").click(); await pg.wait_for_timeout(250)
+    s = await pg.evaluate(state); expect(s["h"] == "#housing" and " of " in s["status"] and s["firstChip"].startswith("Housing") and not s["clear"], "Housing topic, pressed chip first", s)
     await pg.get_by_role("button", name="TV", exact=True).click(); await pg.wait_for_timeout(250)
-    s2 = await pg.evaluate(state); expect("type=tv" in s2["q"] and num(s2["status"]) <= num(s["status"]), "TV type", s2)
-    await pg.get_by_role("button", name="All topics", exact=True).click()
-    await pg.get_by_role("button", name="All", exact=True).click()
+    s2 = await pg.evaluate(state); expect(s2["h"] == "#housing&tv" and num(s2["status"]) <= num(s["status"]) and s2["clear"], "TV type adds Clear filters", s2)
+    await pg.go_back(); await pg.wait_for_timeout(300)
+    s3 = await pg.evaluate(state); expect(s3["h"] == "#housing" and "TV" not in s3["pressed"] and "media.html" in pg.url, "Back undoes one step", s3)
+    await pg.get_by_role("button", name="TV", exact=True).click(); await pg.wait_for_timeout(250)
+    await pg.locator("#mb-status .mb-clear").click(); await pg.wait_for_timeout(250)
+    s4 = await pg.evaluate(state); expect(s4["h"] == "" and s4["rows"] == 25, "Clear filters resets", s4)
     await pg.get_by_role("button", name="Virginia only", exact=True).click(); await pg.wait_for_timeout(250)
-    s3 = await pg.evaluate(state); expect("va=1" in s3["q"] and num(s3["status"]) >= 0, "Virginia toggle", s3)
+    s5 = await pg.evaluate(state); expect("virginia" in s5["h"] and num(s5["status"]) >= 0, "Virginia toggle", s5)
     await pg.get_by_role("button", name="Virginia only", exact=True).click()
     await pg.fill("#mb-q", "tariff"); await pg.wait_for_timeout(250)
-    s4 = await pg.evaluate(state); expect("q=tariff" in s4["q"] and " of " in s4["status"], "search narrows the page", s4)
+    s6 = await pg.evaluate(state); expect("q=tariff" in s6["h"] and num(s6["status"]) == s6["rows"], "search shows every match", s6)
     await pg.fill("#mb-q", "")
+    await pg.goto(f"{BASE}/media.html?topic=trade&type=tv", wait_until="networkidle")
+    s7 = await pg.evaluate(state); expect(s7["h"] == "#trade&tv" and s7["q"] == "", "old query links become a hash", s7)
+    await pg.goto(f"{BASE}/media.html", wait_until="networkidle")
     await pg.locator(".tv-tile--lead .tv-link").click(); await pg.wait_for_timeout(250)
-    s5 = await pg.evaluate(state); expect(s5["lbOpen"], "tile opens lightbox", s5)
+    s8 = await pg.evaluate(state); expect(s8["lbOpen"], "tile opens lightbox", s8)
     await pg.keyboard.press("Escape"); await pg.wait_for_timeout(200)
-    s6 = await pg.evaluate(state); expect(not s6["lbOpen"], "Escape closes lightbox", s6)
+    s9 = await pg.evaluate(state); expect(not s9["lbOpen"], "Escape closes lightbox", s9)
     await ctx.close()
     print("ok   media click test" if failures == 0 else "     media click test finished with failures above")
 
