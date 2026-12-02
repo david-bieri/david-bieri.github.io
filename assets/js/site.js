@@ -18,14 +18,14 @@
   Array.prototype.forEach.call(document.querySelectorAll('a[target="_blank"]:not(.tv-link)'), function (a) { if (!a.querySelector(".sr-only")) a.insertAdjacentHTML("beforeend", NEWTAB); });
 
   /* A third-party player (youtube-nocookie / Vimeo dnt) or a direct video, built only on a click. */
-  function makeVideo(v) {
+  function makeVideo(v, title) {
     var el;
-    if (v.src) { el = document.createElement("video"); el.controls = true; el.autoplay = true; el.src = v.src; }
+    if (v.src) { el = document.createElement("video"); el.controls = true; el.autoplay = true; el.src = v.src; if (title) el.setAttribute("aria-label", "Video: " + title); }
     else {
       el = document.createElement("iframe");
       el.src = v.yt ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.yt) + "?autoplay=1&rel=0" + (v.start ? "&start=" + v.start : "")
                     : "https://player.vimeo.com/video/" + encodeURIComponent(v.vimeo) + "?autoplay=1&dnt=1";
-      el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; el.allowFullscreen = true; el.title = "Video player";
+      el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; el.allowFullscreen = true; el.title = title ? "Video: " + title : "Video player";
     }
     return el;
   }
@@ -182,7 +182,7 @@
       var t = dtitle(m), prog = m.program, meta = esc([m.outlet].concat(prog ? [prog] : []).concat([monYear(m.date)]).join(" · "));
       var play = m.video ? '<button type="button" class="tv-play" data-id="' + esc(m.id) + '" aria-label="Play clip: ' + esc(t) + '"><span class="tri" aria-hidden="true"></span>Play</button>' : "";
       var fig = '<figure class="shot">' + picture(m, lead ? LEAD_SIZES : SMALL_SIZES, lead) + play + '</figure>';
-      var head = m.url ? '<a class="tv-link" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : '<span class="tv-link">' + esc(t) + '</span>';
+      var head = m.url ? '<a class="tv-link" aria-haspopup="dialog" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : '<span class="tv-link">' + esc(t) + '</span>';
       return '<article class="tv-tile' + (lead ? ' tv-tile--lead' : '') + '" data-id="' + esc(m.id) + '">' + fig + '<h3 class="tv-head">' + head + '</h3><p class="tv-meta">' + meta + '</p></article>';
     }
     function covItem(m) { var t = dtitle(m); return '<li class="cov-item"><span class="cov-t">' + tLink(m, t) + '</span><span class="cov-meta">' + esc(m.outlet) + ' · ' + esc(monYear(m.date)) + '</span></li>'; }
@@ -195,12 +195,12 @@
       if ((m.video || m.audio) && m.url) k += '<a class="arc-do" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (VERB[m.type] || "Read") + NEWTAB + '</a>';
       return '<li class="arc-row"><span class="arc-d">' + esc(dayMon(m.date)) + '</span><div class="arc-main">' + main + '</div><span class="arc-k">' + k + '</span></li>';
     }
-    function arcYears(rows, openAll) {
+    function arcYears(rows, openAll) {   /* openAll: every year open (a cut or filtered list); otherwise the latest year only */
       var years = [];
       rows.forEach(function (m) { var y = m.date.slice(0, 4); if (!years.length || years[years.length - 1][0] !== y) years.push([y, []]); years[years.length - 1][1].push(m); });
       return years.map(function (yr, i) {
         var y = yr[0], list = yr[1], n = list.length, word = n === 1 ? "appearance" : "appearances";
-        var open = openAll || i < 2 ? " open" : "";
+        var open = openAll || i < 1 ? " open" : "";
         return '<details class="arc-year"' + open + '><summary class="arc-sum"><span class="arc-y">' + y + '</span><span class="arc-n">' + n + ' ' + word + '</span></summary>' +
           '<ul class="arc-rows">' + list.map(arcRow).join("") + '</ul></details>';
       }).join("");
@@ -209,32 +209,46 @@
     media.forEach(function (m) { m._text = (m.outlet + " " + (m.program || "") + " " + m.title + " " + (m.quote || "")).toLowerCase(); });
     var bar = $("#mediabar"), status = $("#mb-status"), mosaic = $("#tv-mosaic"), secTV = $("#tv-sec"),
         covList = $("#cov-list"), secCov = $("#cov-sec"), arc = $("#arc"), arcEmpty = $("#arc-empty"), qInput = $("#mb-q");
-    var st = { topic: "", type: "", va: false, q: "" };
+    var st = { topic: "", type: "", va: false, q: "" }, showAll = false, ARCHIVE_N = 25;
+    var narrow = window.matchMedia ? matchMedia("(max-width: 640px)") : null, strip = bar.querySelector(".mb-chips");
     var outletBySlug = {}; BAND.forEach(function (b) { outletBySlug[b.slug] = b.name; });
 
+    /* State lives in the hash (media.html#trade&tv&virginia&q=cnn) and every filter change is a history
+       entry, so Back undoes one step. The search box replaces the current entry instead of adding one per
+       keystroke. Old query links (?topic=, ?type=, ?va=, ?q=) and #outlet=<slug> still work. */
+    var TYPES = ["tv", "radio", "print", "online"];
     function readURL() {
+      st = { topic: "", type: "", va: false, q: "" };
       var p = new URLSearchParams(location.search);
-      st.topic = TL[p.get("topic")] ? p.get("topic") : "";
-      st.type = ["tv", "radio", "print", "online"].indexOf(p.get("type")) > -1 ? p.get("type") : "";
+      if (TL[p.get("topic")]) st.topic = p.get("topic");
+      if (TYPES.indexOf(p.get("type")) > -1) st.type = p.get("type");
       st.va = p.get("va") === "1";
       st.q = p.get("q") || "";
-      var h = location.hash.replace(/^#/, "");  /* legacy home-page links: #trade, #virginia, #outlet=cnn */
+      var h = location.hash.replace(/^#/, "");
       if (h) h.split("&").forEach(function (part) {
         if (TL[part]) st.topic = part;
+        else if (TYPES.indexOf(part) > -1) st.type = part;
         else if (part === "virginia") st.va = true;
+        else if (part.indexOf("q=") === 0) { try { st.q = decodeURIComponent(part.slice(2).replace(/\+/g, " ")); } catch (err) { st.q = part.slice(2); } }
         else if (part.indexOf("outlet=") === 0) { var nm = outletBySlug[part.slice(7)]; if (nm) st.q = nm; }
       });
     }
-    function writeURL() {
-      var p = new URLSearchParams();
-      if (st.topic) p.set("topic", st.topic);
-      if (st.type) p.set("type", st.type);
-      if (st.va) p.set("va", "1");
-      if (st.q) p.set("q", st.q);
-      var qs = p.toString();
-      if (history.replaceState) history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+    function hashFor() {
+      var parts = [];
+      if (st.topic) parts.push(st.topic);
+      if (st.type) parts.push(st.type);
+      if (st.va) parts.push("virginia");
+      if (st.q) parts.push("q=" + encodeURIComponent(st.q));
+      return parts.length ? "#" + parts.join("&") : "";
     }
-    function active() { return !!(st.topic || st.type || st.va || st.q); }
+    function writeURL(push) {
+      var next = location.pathname + hashFor();
+      if (next === location.pathname + location.search + location.hash) return;
+      if (push && history.pushState) history.pushState(null, "", next);
+      else if (history.replaceState) history.replaceState(null, "", next);
+    }
+    function nFilters() { return !!st.topic + !!st.type + !!st.va + !!st.q; }
+    function active() { return nFilters() > 0; }
     function typeMatch(m) { return !st.type || (st.type === "radio" ? (m.type === "radio" || m.type === "podcast") : m.type === st.type); }
     function keep(m) { return (!st.topic || m.topic === st.topic) && typeMatch(m) && (!st.va || m.va) && (!st.q || m._text.indexOf(st.q.toLowerCase()) > -1); }
     function names() {
@@ -245,7 +259,14 @@
       Array.prototype.forEach.call(bar.querySelectorAll("[data-type]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-type") === st.type); });
       $("#mb-va").setAttribute("aria-pressed", st.va);
       if (qInput && qInput.value !== st.q) qInput.value = st.q;
+      /* On phones the pressed issue comes right after "All topics", so the state shows without scrolling the strip */
+      if (narrow && narrow.matches && strip) {
+        var chips = Array.prototype.slice.call(strip.querySelectorAll("[data-topic]"));
+        chips.sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (c) { strip.appendChild(c); });
+        strip.scrollLeft = 0;
+      }
     }
+    function rank(c) { var t = c.getAttribute("data-topic"); return t === "" ? -2 : t === st.topic ? -1 : +c.getAttribute("data-i"); }
     function render() {
       var rows = media.filter(keep);
       var tv = rows.filter(function (m) { return m.poster; }).slice(0, 5);
@@ -255,25 +276,28 @@
       secCov.hidden = !cov.length;
       if (cov.length) covList.innerHTML = cov.map(covItem).join("");
       arc.hidden = !rows.length;
-      if (rows.length) arc.innerHTML = arcYears(rows, active());
-      if (active()) {
-        status.hidden = false;
-        status.innerHTML = rows.length + " of " + media.length + (rows.length ? "" : ' <button type="button" class="mb-clear">Clear filters</button>');
-      } else { status.hidden = true; status.innerHTML = ""; }
+      var all = showAll || !!st.q || rows.length <= ARCHIVE_N;
+      if (rows.length) arc.innerHTML = all ? arcYears(rows, active()) :
+        arcYears(rows.slice(0, ARCHIVE_N), true) + '<p class="arc-more-p"><button type="button" class="arc-more">Show all ' + rows.length + ' appearances</button></p>';
+      status.textContent = active() ? rows.length + " of " + media.length : "";
+      if (nFilters() > 1 || (active() && !rows.length)) status.insertAdjacentHTML("beforeend", ' <button type="button" class="mb-clear">Clear filters</button>');
       arcEmpty.hidden = !!rows.length;
       if (!rows.length) arcEmpty.textContent = "No appearances match " + names() + ".";
       setPressed();
     }
-    function clear() { st = { topic: "", type: "", va: false, q: "" }; if (qInput) qInput.value = ""; writeURL(); render(); }
+    function clear() { st = { topic: "", type: "", va: false, q: "" }; showAll = false; if (qInput) qInput.value = ""; writeURL(true); render(); }
 
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("[data-topic],[data-type],[data-va]"); if (!b) return;
       if (b.hasAttribute("data-va")) st.va = !st.va;
       else if (b.hasAttribute("data-type")) st.type = b.getAttribute("data-type");
       else st.topic = b.getAttribute("data-topic");
-      writeURL(); render();
+      showAll = false; writeURL(true); render();
     });
-    if (qInput) qInput.addEventListener("input", function () { st.q = this.value.trim(); writeURL(); render(); });
+    if (qInput) qInput.addEventListener("input", function () { st.q = this.value.trim(); writeURL(false); render(); });
+    window.addEventListener("popstate", function () { readURL(); showAll = false; render(); });
+    window.addEventListener("hashchange", function () { readURL(); render(); });
+    if (narrow && narrow.addEventListener) narrow.addEventListener("change", setPressed);
 
     /* ---- Lightbox ---- */
     var lb = $("#lightbox"), lbStage = $("#lb-stage"), lbCount = $("#lb-count"), lbHead = $("#lb-head"),
@@ -297,16 +321,19 @@
       lbTiles = Array.prototype.slice.call(mosaic.querySelectorAll(".tv-tile"));
       lbIdx = lbTiles.indexOf(tile); if (lbIdx < 0) lbIdx = 0;
       lbReturn = tile.querySelector(".tv-link") || tile;
-      showLB(); lb.hidden = false; document.body.style.overflow = "hidden";
+      showLB(); lb.hidden = false; document.body.style.overflow = "hidden"; setInert(true);
       $("#lb-close").focus(); document.addEventListener("keydown", lbKey, true);
     }
-    function closeLB() { lb.hidden = true; document.body.style.overflow = ""; lbStage.innerHTML = ""; document.removeEventListener("keydown", lbKey, true); if (lbReturn && lbReturn.focus) lbReturn.focus(); }
+    function setInert(on) {   /* everything but the dialog is inert while it is open */
+      Array.prototype.forEach.call(document.body.children, function (el) { if (el !== lb && !lb.contains(el) && el.tagName !== "SCRIPT") { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } });
+    }
+    function closeLB() { setInert(false); lb.hidden = true; document.body.style.overflow = ""; lbStage.innerHTML = ""; document.removeEventListener("keydown", lbKey, true); if (lbReturn && lbReturn.focus) lbReturn.focus(); }
     function lbKey(e) {
       if (e.key === "Escape") { e.preventDefault(); closeLB(); }
       else if (e.key === "ArrowLeft") { stepLB(-1); }
       else if (e.key === "ArrowRight") { stepLB(1); }
       else if (e.key === "Tab") {
-        var f = lb.querySelectorAll('button:not([disabled]), a[href]'); if (!f.length) return;
+        var f = lb.querySelectorAll('button:not([disabled]), a[href], iframe, video'); if (!f.length) return;
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -317,7 +344,10 @@
     Array.prototype.forEach.call(lb.querySelectorAll("[data-close]"), function (el) { el.addEventListener("click", closeLB); });
     lbAction.addEventListener("click", function (e) {
       if (!e.target.closest(".lb-play")) return;
-      var m = byId(lbTiles[lbIdx].getAttribute("data-id")); lbStage.innerHTML = ""; lbStage.appendChild(makeVideo(m.video));
+      var m = byId(lbTiles[lbIdx].getAttribute("data-id")), v = makeVideo(m.video, dtitle(m));
+      lbStage.innerHTML = ""; lbStage.appendChild(v);
+      lbAction.innerHTML = m.url ? '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (VERB[m.type] || "Watch") + ' at ' + esc(m.outlet) + NEWTAB + '</a>' : "";
+      v.setAttribute("tabindex", "0"); v.focus();   /* keyboard users land on the player and can pause or mute it */
     });
 
     /* Coverage band: filter the page in place rather than reloading to ?q=<outlet> */
@@ -327,19 +357,27 @@
       e.preventDefault();
       st.q = new URL(a.href).searchParams.get("q") || "";
       if (qInput) qInput.value = st.q;
-      writeURL(); render(); page.scrollIntoView();
+      showAll = false; writeURL(true); render(); page.scrollIntoView();
     });
 
     page.addEventListener("click", function (e) {
       var play = e.target.closest(".tv-play");
-      if (play) { e.preventDefault(); var fig = play.closest(".shot"); fig.innerHTML = ""; fig.appendChild(makeVideo(byId(play.getAttribute("data-id")).video)); return; }
+      if (play) {
+        e.preventDefault(); var pm = byId(play.getAttribute("data-id")), fig = play.closest(".shot"), pv = makeVideo(pm.video, dtitle(pm));
+        fig.innerHTML = ""; fig.appendChild(pv); pv.setAttribute("tabindex", "0"); pv.focus(); return;
+      }
       var tile = e.target.closest(".tv-tile");
-      if (tile && mosaic.contains(tile)) { e.preventDefault(); openLB(tile); return; }
-      if (e.target.closest(".mb-clear")) clear();
+      if (tile && mosaic.contains(tile)) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   /* modifier-clicks open the outlet's page as usual */
+        e.preventDefault(); openLB(tile); return;
+      }
+      if (e.target.closest(".mb-clear")) { clear(); if (qInput) qInput.focus(); return; }
+      if (e.target.closest(".arc-more")) { showAll = true; render(); var firstHidden = arc.querySelectorAll(".arc-row")[ARCHIVE_N]; var l = firstHidden && firstHidden.querySelector("a"); if (l) l.focus(); }
     });
 
-    readURL(); setPressed();
-    if (active()) { render(); writeURL(); }   /* a filter in the URL (or a legacy hash): reflect it and drop the hash */
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-topic]"), function (c, i) { c.setAttribute("data-i", i); });
+    Array.prototype.forEach.call(mosaic.querySelectorAll("a.tv-link"), function (a) { a.setAttribute("aria-haspopup", "dialog"); });
+    readURL(); render(); writeURL(false);   /* reflect any filter in the URL, rewrite old query links as a hash, and apply the 25-row cut */
   }
 
   /* Publications */
@@ -356,9 +394,14 @@
     if (sel) {
       pubs.innerHTML = items.sort(function (a, b) { return b.year - a.year; }).map(pub).join("");
     } else {
-      pubs.innerHTML = order.map(function (k) {
-        var g = items.filter(function (p) { return p.kind === k; }).sort(function (a, b) { return b.year - a.year; });
-        return g.length ? '<section class="pubgroup"><h2>' + KL[k] + '</h2>' + g.map(pub).join("") + '</section>' : '';
+      var groups = order.map(function (k) {
+        return [k, items.filter(function (p) { return p.kind === k; }).sort(function (a, b) { return b.year - a.year; })];
+      }).filter(function (x) { return x[1].length; });
+      /* A jump line to each group: the full list is long */
+      pubs.innerHTML = '<nav class="pub-jump meta" aria-label="Publication types">' + groups.map(function (x) {
+        return '<a href="#pub-' + x[0] + '">' + KL[x[0]] + '</a> <span class="n">' + x[1].length + '</span>';
+      }).join(' · ') + '</nav>' + groups.map(function (x) {
+        return '<section class="pubgroup" id="pub-' + x[0] + '"><h2>' + KL[x[0]] + '</h2>' + x[1].map(pub).join("") + '</section>';
       }).join("");
     }
   }

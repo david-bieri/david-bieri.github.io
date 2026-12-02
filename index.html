@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/data/media-home.js" as="script">
-<link rel="preload" href="assets/images/headshot.jpg" as="image" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/headshot-320.avif 320w, assets/images/headshot-600.avif 600w, assets/images/headshot-920.avif 920w" imagesizes="(max-width: 760px) 72vw, 300px" fetchpriority="high">
 <meta name="theme-color" content="#F2F3F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17191C" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
@@ -83,8 +83,9 @@
     </nav>
   </div>
 </header>
+<main id="content">
 
-<section id="content" class="hero">
+<section class="hero">
   <svg class="lattice" viewBox="0 0 520 520" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
     <defs><pattern id="hex" width="70" height="121.2" patternUnits="userSpaceOnUse" patternTransform="translate(0,0)">
       <path d="M35 0 L70 20.2 L70 60.6 L35 80.8 L0 60.6 L0 20.2 Z M35 80.8 L35 121.2 M70 60.6 L105 80.8 M0 60.6 L-35 80.8"/>
@@ -103,7 +104,7 @@
     </div>
     <figure class="portrait">
       <div class="fallback" aria-hidden="true">DB</div>
-      <img src="assets/images/headshot.jpg" alt="David Bieri" width="920" height="1150" fetchpriority="high" onerror="this.remove()">
+      <picture><source type="image/avif" srcset="assets/images/headshot-320.avif 320w, assets/images/headshot-600.avif 600w, assets/images/headshot-920.avif 920w" sizes="(max-width: 760px) 72vw, 300px"><source type="image/webp" srcset="assets/images/headshot-320.webp 320w, assets/images/headshot-600.webp 600w, assets/images/headshot-920.webp 920w" sizes="(max-width: 760px) 72vw, 300px"><img src="assets/images/headshot.jpg" srcset="assets/images/headshot-320.jpg 320w, assets/images/headshot-600.jpg 600w, assets/images/headshot.jpg 920w" sizes="(max-width: 760px) 72vw, 300px" alt="David Bieri" width="920" height="1150" fetchpriority="high" onerror="this.remove()"></picture>
     </figure>
   </div>
 </section>
@@ -128,8 +129,8 @@
       <div class="threads">
         <div class="thread"><h3>Real estate finance, credit and urban form</h3><p>Why the spatial economy is a monetary economy: real estate finance as the measurement surface where macro, spatial and micro forces leave identifiable traces.</p><div class="meta">Housing finance · property markets · spatial equilibrium</div></div>
         <div class="thread"><h3>Financial lock-in and regional persistence</h3><p>How regulation and institutional architecture create path dependence — the American South transformed twice, the Basel Process redrawing the geography of regulation.</p><div class="meta">Evolutionary economic geography · regulation · public finance</div></div>
-        <div class="thread"><h3>August Lösch and German spatial economics</h3><p>A decade in the archives: the complete letters of August Lösch (Metropolis, forthcoming), and the transatlantic transmission of German <em>Konjunkturforschung</em> into American regionalism — the sabbatical book, 2026–27.</p><div class="meta">History of economic thought · digital humanities</div></div>
-        <div class="thread"><h3>The institutional architecture of international money</h3><p>Reserve currency dynamics, correspondent banking, central bank independence and financial sanctions — the questions that began at the BIS and now shape public commentary on the Fed and the dollar.</p><div class="meta">International finance · monetary governance · geoeconomics</div></div>
+        <div class="thread"><h3>August Lösch and German spatial economics</h3><p>A decade in the archives: the complete letters of August Lösch (Metropolis, forthcoming), and the transatlantic transmission of German <em lang="de">Konjunkturforschung</em> into American regionalism — the sabbatical book, 2026–27.</p><div class="meta">History of economic thought · archives · digital humanities</div></div>
+        <div class="thread"><h3>The institutional architecture of international money</h3><p>Reserve currency dynamics, correspondent banking, central bank independence and financial sanctions — the questions that began at the BIS and now shape public commentary on the Fed and the dollar.</p><div class="meta">Reserve management · central banking · geoeconomics</div></div>
       </div>
     </div>
   </div>
@@ -137,8 +138,8 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>In the news</h2><a class="more" href="media.html">All coverage</a></div>
-    <p class="muted section-lede">Commentary on economic policy for The Wall Street Journal, The Washington Post, TIME, CNN, CBS, ABC, the Associated Press, Al Jazeera and DW, and a regular voice on Marketplace, NPR stations and FOX 5 DC. Pick an issue:</p>
+    <div class="section-head"><h2>In the news</h2></div>
+    <p class="muted section-lede">What tariffs, the Fed, prices and housing mean for people and places, explained on air and in print. Pick an issue:</p>
     <div class="tiles" id="issue-tiles"></div>
     <div id="band-home" class="band-home"></div>
   </div>
@@ -155,6 +156,7 @@
   </div>
 </section>
 
+</main>
 <footer class="site-foot">
   <div class="wrap">
     <div>

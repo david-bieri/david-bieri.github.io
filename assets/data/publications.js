@@ -1,5 +1,6 @@
 // Publications — hand-editable. kind: book | article | chapter | working | progress
 // doi: bare DOI (rendered as a doi.org link after the venue; also the title link when there is no url).
+// legacy: path of a 2016-site PDF not yet migrated (see legacy/README.md). It is not linked; once the file is in assets/docs/, rename the key to url and point it there.
 window.PUBS = [
   // Books
   { kind: "book", year: 2026, title: "August Lösch: Briefe / Letters, 1927–1945",
@@ -15,7 +16,7 @@ window.PUBS = [
   { kind: "article", year: 2023, title: "National expenditures on local amenities", doi: "10.1016/j.jeem.2022.102726", authors: "with Nicolai V. Kuminoff and Jaren C. Pope",
     venue: "Journal of Environmental Economics and Management, 117", selected: true,
     url: "https://doi.org/10.1016/j.jeem.2022.102726" },
-  { kind: "article", year: 2023, title: "Schumpeter's Gesetz and Gestalt in space: exploring evolutionary economic geographies of money and finance", doi: "10.1093/cjres/rsad025",
+  { kind: "article", year: 2023, title: "Schumpeter’s Gesetz and Gestalt in space: exploring evolutionary economic geographies of money and finance", doi: "10.1093/cjres/rsad025",
     venue: "Cambridge Journal of Regions, Economy and Society, 16(3), 561–586", note: "CJRES Best Paper Award 2023.", selected: true,
     url: "https://econpapers.repec.org/RAS/pbi53.htm" },
   { kind: "article", year: 2017, title: "Managing “cataclysmic money”: how financial regulation matters for the future of U.S. housing policy", doi: "10.1080/10511482.2017.1298211",
@@ -34,9 +35,9 @@ window.PUBS = [
   { kind: "article", year: 2016, title: "Quality of life, transportation costs, and federal housing assistance: leveling the playing field", doi: "10.1080/10511482.2016.1188844", authors: "with Casey Dawkins",
     venue: "Housing Policy Debate, 26(4–5), 646–669", url: "https://doi.org/10.1080/10511482.2016.1188844" },
   { kind: "article", year: 2014, title: "Planning, law, and property rights: a U.S.–European cross-national contemplation", doi: "10.1080/13563475.2014.965249", authors: "with Richard Norton",
-    venue: "International Planning Studies, 19(3–4), 379–397", url: "legacy/docs/NB_PlanningLawPropertyRights_IPS14.pdf" },
+    venue: "International Planning Studies, 19(3–4), 379–397", url: "assets/docs/NB_PlanningLawPropertyRights_IPS14.pdf" },
   { kind: "article", year: 2005, title: "Riding the yield curve: a variety of strategies", authors: "with Ludwig B. Chincarini",
-    venue: "Journal of Fixed Income, 15(2), 6–35. Reviewed in CFA Digest 36(2), 2006", url: "legacy/docs/RidingYieldCurve_BieriChincarini_JFI05.pdf" },
+    venue: "Journal of Fixed Income, 15(2), 6–35. Reviewed in CFA Digest 36(2), 2006", url: "assets/docs/RidingYieldCurve_BieriChincarini_JFI05.pdf" },
 
   // Chapters and invited contributions
   { kind: "chapter", year: 2027, title: "Monetary amnesia and the ‘Lösch gap’: towards an evolutionary understanding of the geography of money and finance",
@@ -50,7 +51,7 @@ window.PUBS = [
   { kind: "chapter", year: 2020, title: "Money in space: August Lösch’s monetary theory and its relevance for regional economic distribution",
     venue: "In V. Caspari (ed.), Income and Wealth Distribution in Historical Perspective, 9–64. Studies on the Development of Economic Theory, vol. 115/XXXVII. Berlin: Duncker & Humblot (in German)" },
   { kind: "chapter", year: 2017, title: "Back to the future: Lösch, Isard, and the role of money and credit in the space-economy", doi: "10.1007/978-3-319-50547-3_14",
-    venue: "In R. L. Jackson and P. V. Schaeffer (eds.), Regional Research Frontiers: The Next Fifty Years, 217–241. Heidelberg and New York: Springer", url: "legacy/docs/MoneyCreditRegions_Bieri_RRF.pdf" },
+    venue: "In R. L. Jackson and P. V. Schaeffer (eds.), Regional Research Frontiers: The Next Fifty Years, 217–241. Heidelberg and New York: Springer", url: "assets/docs/MoneyCreditRegions_Bieri_RRF.pdf" },
   { kind: "chapter", year: 2018, title: "Conceptualising financial resilience: the challenges for urban theory",
     venue: "In J. Bohland, D. Brosnan and J. Harrald (eds.), The Disaster Resiliency Challenge: Transforming Theory to Action, 89–111. Springfield, IL: Charles C. Thomas",
     url: "https://ssrn.com/abstract=2709820" },
@@ -60,21 +61,21 @@ window.PUBS = [
     venue: "In N. A. Phelps and F. Wu (eds.), International Perspectives on Suburbanization: A Post-Suburban World? Basingstoke: Palgrave Macmillan" },
 
   { kind: "chapter", year: 2017, title: "Regulatory space and the flow of funds across the hierarchy of money",
-    venue: "In R. L. Martin and J. Pollard (eds.), Handbook on the Geographies of Money and Finance, 377–414. Cheltenham: Edward Elgar", url: "legacy/docs/RegulatorySpaceFlowFundsHierarchy_Bieri_HGMF.pdf" },
+    venue: "In R. L. Martin and J. Pollard (eds.), Handbook on the Geographies of Money and Finance, 377–414. Cheltenham: Edward Elgar", legacy: "legacy/docs/RegulatorySpaceFlowFundsHierarchy_Bieri_HGMF.pdf" },
   { kind: "chapter", year: 2015, title: "Financial stability rearticulated: institutional reform, post-crisis governance, and the new regulatory landscape in the United States",
-    venue: "In P. Iglesias Rodríguez (ed.), Building Responsive and Responsible Financial Regulators in the Aftermath of the Global Financial Crisis. Cambridge: Intersentia", url: "legacy/docs/FinancialStabilityRearticulated_Bieri_IRG15.pdf" },
+    venue: "In P. Iglesias Rodríguez (ed.), Building Responsive and Responsible Financial Regulators in the Aftermath of the Global Financial Crisis. Cambridge: Intersentia", url: "assets/docs/FinancialStabilityRearticulated_Bieri_IRG15.pdf" },
   { kind: "chapter", year: 2015, title: "The Consumer Financial Protection Bureau",
     venue: "In F. F. Wherry and J. G. Golson (eds.), Encyclopedia of Economics and Society. Thousand Oaks, CA: SAGE", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2432209" },
   { kind: "chapter", year: 2014, title: "Housing affordability",
-    venue: "In A. C. Michalos (ed.), Encyclopedia of Quality of Life and Well-Being Research, 2971–2975. Heidelberg and New York: Springer", url: "legacy/docs/QOLHousingAffordability_Bieri_Springer14.pdf" },
+    venue: "In A. C. Michalos (ed.), Encyclopedia of Quality of Life and Well-Being Research, 2971–2975. Heidelberg and New York: Springer", url: "assets/docs/QOLHousingAffordability_Bieri_Springer14.pdf" },
   { kind: "chapter", year: 2010, title: "Regulation and financial stability in the age of turbulence",
-    venue: "In R. W. Kolb (ed.), Lessons from the Financial Crisis: Causes, Consequences, and Our Economic Future, 327–336. Hoboken, NJ: Wiley", url: "legacy/docs/RegFinStab_Bieri_Wiley10.pdf" },
+    venue: "In R. W. Kolb (ed.), Lessons from the Financial Crisis: Causes, Consequences, and Our Economic Future, 327–336. Hoboken, NJ: Wiley", url: "assets/docs/RegFinStab_Bieri_Wiley10.pdf" },
 
   // Working papers
   { kind: "working", year: 2026, title: "The regulatory state of our financial union: prediction markets, regulatory carry and the enclosure of jurisdiction, 1863–2026",
     venue: "Working paper, Virginia Tech, November 2026", selected: true },
   { kind: "working", year: 2014, title: "Moonlights, sunspots and frontier finance: on the nexus between money, credit and urban form",
-    venue: "Monograph, Political Space Economy Lab, University of Michigan, 135 pp.", url: "legacy/docs/MSFF_PSELab_v0.pdf" },
+    venue: "Monograph, Political Space Economy Lab, University of Michigan, 135 pp.", legacy: "legacy/docs/MSFF_PSELab_v0.pdf" },
   { kind: "working", year: 2007, title: "The transformation problem: a tale of two interpretations",
     venue: "MPRA Paper 3895", url: "https://mpra.ub.uni-muenchen.de/3895/" },
   { kind: "working", year: 2006, title: "Picking a winner? Evidence from the non-manufacturing high-tech industry in the Blacksburg MSA",
@@ -87,13 +88,13 @@ window.PUBS = [
   { kind: "working", year: 2016, title: "Financial resilience and the urbanisation of capital",
     venue: "GFURR Working Paper, Virginia Tech" },
   { kind: "working", year: 2014, title: "Improving TIF transparency and accountability: towards a consolidated view of TIF activities in Michigan", authors: "with Carla Maria Kayanan",
-    venue: "EDA–MSU Policy Discussion Paper. Testimony to the Michigan House of Representatives, Oct 2014 and Oct 2015", url: "legacy/docs/BK_TIFAccountability_EDA-MSU14.pdf" },
+    venue: "EDA–MSU Policy Discussion Paper. Testimony to the Michigan House of Representatives, Oct 2014 and Oct 2015", url: "assets/docs/BK_TIFAccountability_EDA-MSU14.pdf" },
   { kind: "working", year: 2012, title: "Changing social ecologies of U.S. suburban areas, 1960–2000", authors: "with Paul Knox and Fang Wei",
-    venue: "Working paper", url: "legacy/docs/SocialEcologies_BKW_Jun12.pdf" },
+    venue: "Working paper", url: "assets/docs/SocialEcologies_BKW_Jun12.pdf" },
   { kind: "working", year: 2012, title: "Intuitive economics: on the role of power and knowledge in post-crisis economics",
-    venue: "Working paper", url: "legacy/docs/IntuitiveEcon_Bieri.pdf" },
+    venue: "Working paper", url: "assets/docs/IntuitiveEcon_Bieri.pdf" },
   { kind: "working", year: 2001, title: "Central bank intervention and risk premia in foreign exchange markets: evidence of daily effects, Switzerland 1986–1995",
-    venue: "Working paper", url: "legacy/docs/FXInterventionSNB_Bieri_2001.pdf" },
+    venue: "Working paper", url: "assets/docs/FXInterventionSNB_Bieri_2001.pdf" },
 
   // In progress
   { kind: "progress", year: 2027, title: "August Lösch on the spatial theory of business cycles: selected essays, 1930–45",

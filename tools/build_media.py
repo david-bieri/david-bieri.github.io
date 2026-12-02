@@ -338,7 +338,7 @@ def arc_years(items):
         if not years or years[-1][0] != y:
             years.append((y, []))
         years[-1][1].append(m)
-    open_set = {y for y, _ in years[:2]}
+    open_set = {y for y, _ in years[:1]}  # without JS only the latest year is open; site.js cuts the list at 25 rows
     out = []
     for y, rows in years:
         n = len(rows)
@@ -353,8 +353,9 @@ from urllib.parse import quote_plus
 # Coverage band: the BAND outlets as a quiet line of links that filter the list by that outlet's name.
 # Static (indexable, no layout shift); site.js intercepts the clicks to filter in place.
 band_links = ", ".join(f'<a href="?q={quote_plus(b["name"])}">{E(b["name"])}</a>' for b in band)
-band_html = (f'<p class="outlets">{band_links}</p>'
-             f'<p class="outlets-also"><b>Also:</b> {", ".join(E(n) for n in also[:22])}, '
+band_html = f'<p class="outlets">{band_links}</p>'
+# The other outlets sit under the archive, so on a phone the filters and the first items come first.
+also_html = (f'<p class="outlets-also"><b>Also:</b> {", ".join(E(n) for n in also[:22])}, '
              f'and stations across Virginia, Washington and beyond.</p>')
 
 tv_rows = [m for m in media if m.get("poster")][:5]
@@ -371,10 +372,18 @@ preload = (f'\n<link rel="preload" as="image" type="image/webp" '
            f'imagesrcset="{lbase}-640.webp 640w, {lbase}.webp 1280w" '
            f'imagesizes="{LEAD_SIZES}" fetchpriority="high">\n')
 
+# Issue chips: labels come only from TOPIC_LABELS (the same names as the home tiles and the empty state),
+# ordered by how many appearances each issue has.
+from collections import Counter
+_tc = Counter(m["topic"] for m in media)
+chips_html = ('\n        <button type="button" class="mb-chip" data-topic="" aria-pressed="true">All topics</button>' +
+              "".join(f'\n        <button type="button" class="mb-chip" data-topic="{t}" aria-pressed="false">{E(TOPIC_LABELS[t])}</button>'
+                      for t in sorted(TOPIC_LABELS, key=lambda t: (-_tc[t], t))) + "\n        ")
+
 PAGE = os.path.join(ROOT, "media.html")
 doc = open(PAGE, encoding="utf-8").read()
 for key, val in {"preload": preload, "summary": summary, "band": band_html, "tv": tv_html,
-                 "coverage": cov_html, "archive": arc_html}.items():
+                 "coverage": cov_html, "archive": arc_html, "chips": chips_html, "also": also_html}.items():
     a, b = f"<!-- build:{key} -->", f"<!-- /build:{key} -->"
     i, j = doc.index(a) + len(a), doc.index(b)
     doc = doc[:i] + val + doc[j:]
