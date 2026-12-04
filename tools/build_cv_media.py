@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Emit the CV's 'Media coverage and contributions' section as LaTeX from data/media.csv.
 
-Usage:  python3 tools/build_cv_media.py > cv/media_section.tex
-Then \\input{media_section} in the CV where the hand-written section used to be.
+Usage:  python3 tools/build_cv_media.py > ../cv/media_section.tex
+with a checkout of david-bieri/cv (the master CV, synced with Overleaf) beside this repo;
+then open a PR on the cv repo and pull it into Overleaf. The CV \\input{media_section}.
 Rows with notes containing 'title-from-program' are listed by outlet and programme only.
 """
 import csv, os, re, sys, collections
