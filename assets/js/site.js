@@ -195,13 +195,14 @@
       if ((m.video || m.audio) && m.url) k += '<a class="arc-do" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (VERB[m.type] || "Read") + NEWTAB + '</a>';
       return '<li class="arc-row"><span class="arc-d">' + esc(dayMon(m.date)) + '</span><div class="arc-main">' + main + '</div><span class="arc-k">' + k + '</span></li>';
     }
-    function arcYears(rows, openAll) {   /* openAll: every year open (a cut or filtered list); otherwise the latest year only */
-      var years = [];
+    function arcYears(rows, openAll, full) {   /* openAll: every year open (a cut or filtered list); otherwise the latest year only. full: the uncut list, so a year's count is its total, not the rows shown */
+      var years = [], tot = {};
+      (full || rows).forEach(function (m) { var y = m.date.slice(0, 4); tot[y] = (tot[y] || 0) + 1; });
       rows.forEach(function (m) { var y = m.date.slice(0, 4); if (!years.length || years[years.length - 1][0] !== y) years.push([y, []]); years[years.length - 1][1].push(m); });
       return years.map(function (yr, i) {
-        var y = yr[0], list = yr[1], n = list.length, word = n === 1 ? "appearance" : "appearances";
+        var y = yr[0], list = yr[1], n = tot[y], word = n === 1 ? "appearance" : "appearances";
         var open = openAll || i < 1 ? " open" : "";
-        return '<details class="arc-year"' + open + '><summary class="arc-sum"><span class="arc-y">' + y + '</span><span class="arc-n">' + n + ' ' + word + '</span></summary>' +
+        return '<details class="arc-year"' + open + '><summary class="arc-sum"><span class="arc-y">' + y + '</span><span class="sr-only">, </span><span class="arc-n">' + n + ' ' + word + '</span></summary>' +
           '<ul class="arc-rows">' + list.map(arcRow).join("") + '</ul></details>';
       }).join("");
     }
@@ -278,7 +279,7 @@
       arc.hidden = !rows.length;
       var all = showAll || !!st.q || rows.length <= ARCHIVE_N;
       if (rows.length) arc.innerHTML = all ? arcYears(rows, active()) :
-        arcYears(rows.slice(0, ARCHIVE_N), true) + '<p class="arc-more-p"><button type="button" class="arc-more">Show all ' + rows.length + ' appearances</button></p>';
+        arcYears(rows.slice(0, ARCHIVE_N), true, rows) + '<p class="arc-more-p"><button type="button" class="arc-more">Show all ' + rows.length + ' appearances</button></p>';
       status.textContent = active() ? rows.length + " of " + media.length : "";
       if (nFilters() > 1 || (active() && !rows.length)) status.insertAdjacentHTML("beforeend", ' <button type="button" class="mb-clear">Clear filters</button>');
       arcEmpty.hidden = !!rows.length;
