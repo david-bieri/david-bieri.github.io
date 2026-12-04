@@ -344,7 +344,7 @@ def arc_years(items):
         n = len(rows)
         word = "appearance" if n == 1 else "appearances"
         out.append(f'<details class="arc-year"{" open" if y in open_set else ""}>'
-                   f'<summary class="arc-sum"><span class="arc-y">{y}</span>'
+                   f'<summary class="arc-sum"><span class="arc-y">{y}</span><span class="sr-only">, </span>'
                    f'<span class="arc-n">{n} {word}</span></summary>'
                    f'<ul class="arc-rows">{"".join(arc_row(m) for m in rows)}</ul></details>')
     return "".join(out)
