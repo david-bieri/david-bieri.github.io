@@ -10,7 +10,7 @@ Plain HTML/CSS/JS. No build step, no framework, no trackers.
 
 ## Before pushing
 - Drop a portrait at `assets/images/headshot.jpg` (4:5, ≥ 1000 px wide). Until then the hero shows initials.
-- Drop the CV at `assets/docs/CV_DSBieri.pdf`.
+- Drop the CV at `bieri-cv.pdf` (site root; overwrite, keep the name).
 - Check `assets/data/publications.js` against the CV (years and venues for the newer CJRES piece and the chapters were reconstructed from RePEc and the old site).
 - Check `assets/data/media.js`: a few entries link to Virginia Tech's media-mentions page rather than the outlet; swap in the direct URL where you have it. The Oct 2024 CNN entry needs its URL.
 

@@ -5,4 +5,4 @@ The CV no longer lives in this repo. The master copy is **[david-bieri/cv](https
 - Edit the CV in Overleaf (or by PR to `david-bieri/cv`, then "Pull GitHub changes" in Overleaf).
 - The media section is generated from this repo: with a checkout of `david-bieri/cv` beside this one, run
   `python3 tools/build_cv_media.py > ../cv/media_section.tex` and open a PR on the cv repo.
-- The published PDF stays at `assets/docs/CV_DSBieri.pdf`; replace it with the Overleaf PDF when the CV changes.
+- The published PDF is `bieri-cv.pdf` at the site root (www.david-bieri.com/bieri-cv.pdf). Overwrite it with the Overleaf PDF when the CV changes; keep the name.
