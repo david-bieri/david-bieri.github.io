@@ -257,3 +257,10 @@ would have needed one approval per domain). No URL was confirmed dead, so none w
 - Added `3602713` (WFIR News Roanoke, 14 Nov 2024, Gene Marrano): taped phone interview on why voters didn't share the
   top-line economic optimism; booked by email 13 Nov 2024; entered in Elements with the same id; no URL.
 - KNX requests of 6 and 10 Jun 2025 were declined by David; no row.
+
+## 4 Dec 2026 — Elements ids for the 2023+ backlog
+
+- 33 rows entered in Elements on 4 Dec now carry their Elements id instead of an `x-` id (ids logged at entry; no
+  export needed). Rows deliberately not in Elements keep their `x-` id: the reposts (`x-2026-04-13-newswise`,
+  `x-2026-03-26-futurity`, `x-2025-04-04-newswise`, `x-2024-09-13-newswise`), the FAZ op-ed (`x-2025-11-15-faz`) and
+  `x-2026-03-25-abc-affiliate` (WSET), which Elements already holds as `3430872` dated 2 Mar 2026.
