@@ -46,5 +46,12 @@ Personal site of David Bieri (Associate Professor of Public Policy, SPIA, Virgin
 - `data/service.csv` holds committee service, offices, awards, refereeing, expert testimony and talks from the same Elements export — not rendered yet.
 - `data/source/` holds the raw Elements exports; re-export from Elements and re-run the merge when adding a batch (see HANDOVER.md step 4).
 
+## Elements (VT Faculty Activity System) — added 4 Dec 2026
+- Elements is what the eFAR (UDC) reports from. Faculty can export professional activities as CSV and import publications as BibTeX/RIS; there is no faculty-level import of activities (talks, service, media) and the API is admin-only, so nothing here writes to Elements. The repo is the source of truth; Elements is reconciled to it by hand.
+- **Monthly (and before FAR season):** export professional activities from Elements as CSV into `data/source/`, then `python3 tools/reconcile_elements.py --out /tmp/elements-report.md`. It lists (1) Elements records not in `media.csv`/`service.csv`, (2) repo rows whose Elements ID the export lacks, (3) hand-added media rows (`x-` ids) laid out for the Elements Interview form (`--since YYYY-MM-DD` to limit), and (4) date or URL differences. Never commit the report.
+- After entering a part-3 row in Elements, re-export and swap its `x-` id in `media.csv` for the new Elements ID (old id into `notes`); `build_media.py` doesn't care which kind of id a row has.
+- `data/elements_ignore.csv` (`id,reason`) lists Elements records left out of the site and CV on purpose (reference letters, compliance trainings). IDs only; no names.
+- **Publications to Elements:** `python3 tools/export_publications_bib.py` writes `data/publications.bib` from `assets/data/publications.js` (work in progress left out; `--all` includes it). Never edit the .bib by hand. Import it in Elements (Menu → Import Scholarly & Creative Works → BibTeX) and choose "supplement existing" on matches. Re-run it whenever `publications.js` changes.
+
 ## Teaching data
 - Teaching figures and quotes on teaching.html are static (one `.facts` paragraph and a `.quote-list`, no stats strip or cards) and come from an analysis of SPOT reports kept privately in OneDrive/Tenure/FARs/TeachingEvals/_analysis. Never commit student comments or per-section scores to this public repo.
