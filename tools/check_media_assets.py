@@ -158,9 +158,12 @@ def main() -> int:
     if cat_path.exists():
         with cat_path.open(newline="", encoding="utf-8") as f:
             cat = list(csv.DictReader(f))
+        # catalogue.csv's `file` is the path relative to the Media folder (since the
+        # 4 Dec 2026 reorganization); a bare file name from an older catalogue still matches.
+        man_by_path = {m["path"]: m for m in manifest if not m["path"].endswith("/")}
         man_by_name = {Path(m["path"]).name: m for m in manifest if not m["path"].endswith("/")}
         for c in cat:
-            m = man_by_name.get(c["file"])
+            m = man_by_path.get(c["file"]) or man_by_name.get(c["file"])
             if m is None:
                 cat_issues.append(f'{c["file"]}: in catalogue.csv, not in assets.csv')
             elif (c.get("media_csv_id") or "") != (m["media_csv_id"] if m["media_csv_id"] != "?" else ""):
@@ -169,7 +172,7 @@ def main() -> int:
         known = {c["file"] for c in cat}
         for p in files:
             if (Path(p).suffix.lower() in AV_EXT and not p.startswith("_catalogue/")
-                    and Path(p).name not in known):
+                    and p not in known and Path(p).name not in known):
                 cat_issues.append(f"{p}: not catalogued yet (run _catalogue/build_catalogue.py)")
     else:
         cat_issues.append(f"{CATALOGUE} not found")
