@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Emit the CV's 'Media coverage and contributions' section as LaTeX from data/media.csv.
 
-Usage:  python3 tools/build_cv_media.py > cv/media_section.tex
-Then \\input{media_section} in the CV where the hand-written section used to be.
+Usage:  python3 tools/build_cv_media.py > ../cv/media_section.tex
+with a checkout of david-bieri/cv (the master CV, synced with Overleaf) beside this repo;
+then open a PR on the cv repo and pull it into Overleaf. The CV \\input{media_section}.
 Rows with notes containing 'title-from-program' are listed by outlet and programme only.
 """
 import csv, os, re, sys, collections
@@ -36,9 +37,11 @@ out.append(f"\\noindent {len(rows)} interviews and expert contributions, {years[
            f"({tiers['national']} national, {tiers['international']} international). Television, radio, print and online; live and recorded. "
            "Leading outlets include \\emph{The Wall Street Journal}, \\emph{The Washington Post}, the Associated Press, CNN, CBS News, ABC News, NPR's \\emph{Marketplace} and \\emph{TIME}; international outlets include the \\emph{Frankfurter Allgemeine Zeitung}, Deutsche Welle, ARD, the \\emph{South China Morning Post}, Al Jazeera, Al Arabiya and Asharq Bloomberg. "
            "The complete, searchable archive is at \\href{https://david-bieri.com/media.html}{david-bieri.com/media}.\\\\[4pt]")
-out.append("% Set \\newcommand{\\CVmediaRecent}{2} in the CV preamble to show only the most recent N years here;")
-out.append("% the remaining years are wrapped in \\CVmediaArchive{...} and print only if that macro is defined as identity.")
-out.append("\\providecommand{\\CVmediaRecent}{99}\\providecommand{\\CVmediaArchive}[1]{}")
+out.append("% \\CVmediaRecent (set in main.tex) controls how much of this list prints. Below "
+           + str(int(os.environ.get("CV_RECENT", "2")) + 1) + ", only the latest "
+           + os.environ.get("CV_RECENT", "2") + " years print, then a pointer to the online archive;")
+out.append("% at or above it (or with the line deleted in main.tex), every year prints. See README.md in the cv repo.")
+out.append("\\providecommand{\\CVmediaRecent}{99}")
 for i, y in enumerate(sorted(by_year, reverse=True)):
     if i == int(os.environ.get("CV_RECENT", "2")):
         out.append(f"\\ifnum\\CVmediaRecent<{i+1}\\relax\\noindent\\emph{{Earlier coverage ({years[0]}--{int(y)}), {sum(len(by_year[k]) for k in by_year if k <= y)} items, is listed in the online archive.}}\\fi")
