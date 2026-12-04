@@ -172,17 +172,6 @@ window.MEDIA = [
   "quote": "Given what's at stake, it's not surprising at all that they want to sway the legislature."
  },
  {
-  "id": "x-2026-08-12-knx",
-  "date": "2026-08-12",
-  "outlet": "KNX News 97.1 Los Angeles",
-  "logo": "knx",
-  "title": "The July consumer price index report",
-  "type": "radio",
-  "topic": "prices",
-  "scope": "State",
-  "tier": "regional"
- },
- {
   "id": "x-2026-07-30-nerdwallet",
   "date": "2026-07-30",
   "outlet": "NerdWallet",
@@ -499,19 +488,6 @@ window.MEDIA = [
   "url": "https://www.upi.com/Top_News/US/2026/04/16/prediction-markets-polymarket-kalshi-insider-trading/3621776344698/"
  },
  {
-  "id": "x-2026-04-15-wfir",
-  "date": "2026-04-15",
-  "outlet": "WFIR",
-  "logo": "wfir",
-  "program": "WFIR News Roanoke",
-  "title": "Gas prices amid the Iran war",
-  "type": "radio",
-  "topic": "prices",
-  "scope": "State",
-  "tier": "local",
-  "va": true
- },
- {
   "id": "x-2026-04-13-newswise",
   "date": "2026-04-13",
   "outlet": "Newswise",
@@ -633,19 +609,6 @@ window.MEDIA = [
   "scope": "Regional",
   "tier": "regional",
   "va": true
- },
- {
-  "id": "x-2026-03-30-cnn",
-  "date": "2026-03-30",
-  "outlet": "CNN",
-  "logo": "cnn",
-  "program": "CNN Business",
-  "title": "Trump's economic promises",
-  "type": "print",
-  "topic": "gov",
-  "scope": "National",
-  "tier": "national",
-  "weak": true
  },
  {
   "id": "3430143",
@@ -1701,6 +1664,19 @@ window.MEDIA = [
   "tier": "national"
  },
  {
+  "id": "3602713",
+  "date": "2024-11-14",
+  "outlet": "WFIR",
+  "logo": "wfir",
+  "program": "WFIR News Roanoke",
+  "title": "Why voters didn't share the top-line economic optimism",
+  "type": "radio",
+  "topic": "gov",
+  "scope": "State",
+  "tier": "local",
+  "va": true
+ },
+ {
   "id": "2675261",
   "date": "2024-11-08",
   "outlet": "FOX 5 DC",
@@ -1711,17 +1687,6 @@ window.MEDIA = [
   "topic": "gov",
   "scope": "Regional",
   "tier": "regional"
- },
- {
-  "id": "x-2024-10-23-cnn",
-  "date": "2024-10-23",
-  "outlet": "CNN",
-  "logo": "cnn",
-  "title": "On the economy, interest rates and the election",
-  "type": "tv",
-  "topic": "money",
-  "scope": "National",
-  "tier": "national"
  },
  {
   "id": "2670266",
@@ -3744,7 +3709,7 @@ window.MEDIA = [
   "url": "http://diepresse.com/home/panorama/welt/1598862/Blumen-fur-den-Gemeindebau"
  }
 ];
-window.OUTLETS = [{"name": "The Wall Street Journal", "logo": "wsj", "n": 2, "tier": "national"}, {"name": "The Washington Post", "logo": "wapo", "n": 2, "tier": "national"}, {"name": "TIME", "logo": "time", "n": 2, "tier": "national"}, {"name": "Newsweek", "logo": "newsweek", "n": 2, "tier": "national"}, {"name": "CNN", "logo": "cnn", "n": 7, "tier": "national"}, {"name": "CBS News", "logo": "cbs", "n": 2, "tier": "national"}, {"name": "ABC News", "logo": "abc", "n": 2, "tier": "national"}, {"name": "Associated Press", "logo": "ap", "n": 1, "tier": "national"}, {"name": "Marketplace", "logo": "marketplace", "n": 5, "tier": "national"}, {"name": "NPR / RadioIQ", "logo": "npr", "n": 8, "tier": "national"}, {"name": "The Guardian", "logo": "guardian", "n": 2, "tier": "national"}, {"name": "POLITICO", "logo": "politico", "n": 2, "tier": "national"}, {"name": "Bloomberg", "logo": "bloomberg", "n": 1, "tier": "national"}, {"name": "Asharq Bloomberg", "logo": "bloomberg", "n": 3, "tier": "international"}, {"name": "Al Jazeera", "logo": "aljazeera", "n": 2, "tier": "international"}, {"name": "DW", "logo": "dw", "n": 1, "tier": "international"}, {"name": "South China Morning Post", "logo": "scmp", "n": 1, "tier": "international"}, {"name": "The Hill / NewsNation", "logo": "thehill", "n": 3, "tier": "national"}, {"name": "New York Post", "logo": "nypost", "n": 1, "tier": "national"}, {"name": "Bloomberg Businessweek", "logo": "businessweek", "n": 1, "tier": "national"}, {"name": "Fortune", "logo": "fortune", "n": 1, "tier": "national"}, {"name": "Christian Science Monitor", "logo": "csm", "n": 1, "tier": "national"}, {"name": "UPI", "logo": "upi", "n": 1, "tier": "national"}, {"name": "Yahoo News", "logo": "yahoo", "n": 2, "tier": "national"}, {"name": "Kiplinger", "logo": "kiplinger", "n": 1, "tier": "national"}, {"name": "Business Insider", "logo": "bi", "n": 1, "tier": "national"}, {"name": "Money", "logo": "money", "n": 1, "tier": "national"}, {"name": "FOX News", "logo": "fox", "n": 3, "tier": "national"}, {"name": "FOX 5 DC", "logo": "fox5", "n": 36, "tier": "regional"}, {"name": "WTOP", "logo": "wtop", "n": 2, "tier": "regional"}, {"name": "KNX News 97.1 Los Angeles", "logo": "knx", "n": 8, "tier": "regional"}, {"name": "WUSA9 (CBS)", "logo": "cbs-affiliate", "n": 4, "tier": "national"}, {"name": "Newswise", "logo": "newswise", "n": 3, "tier": "national"}, {"name": "WalletHub", "logo": "wallethub", "n": 3, "tier": "national"}, {"name": "Earnest", "logo": "earnest", "n": 2, "tier": "national"}, {"name": "NerdWallet", "logo": "nerdwallet", "n": 2, "tier": "national"}, {"name": "Agri-View", "logo": "agriview", "n": 1, "tier": "national"}, {"name": "American Banker", "logo": "americanbanker", "n": 1, "tier": "national"}, {"name": "CNBC", "logo": "cnbc", "n": 1, "tier": "national"}, {"name": "Circa", "logo": "circa", "n": 1, "tier": "national"}, {"name": "Commercial Observer", "logo": "commercialobserver", "n": 1, "tier": "national"}, {"name": "Forward Pathway", "logo": "fp", "n": 1, "tier": "national"}, {"name": "Futurity", "logo": "futurity", "n": 1, "tier": "national"}, {"name": "HUD PD&R Edge", "logo": "hud", "n": 1, "tier": "national"}, {"name": "Inman", "logo": "inman", "n": 1, "tier": "national"}, {"name": "Investment Watch Blog", "logo": "investmentwatch", "n": 1, "tier": "national"}, {"name": "More Perfect Union", "logo": "mpu", "n": 1, "tier": "national"}, {"name": "NBC", "logo": "nbc", "n": 1, "tier": "national"}, {"name": "Nexstar Media Wire", "logo": "nexstar", "n": 1, "tier": "national"}, {"name": "Public News Service", "logo": "pns", "n": 1, "tier": "national"}, {"name": "Reckon.news", "logo": "reckon", "n": 1, "tier": "national"}, {"name": "Tax Policy Center", "logo": "tpc", "n": 1, "tier": "national"}, {"name": "The Current", "logo": "thecurrent", "n": 1, "tier": "national"}, {"name": "The New Republic", "logo": "newrepublic", "n": 1, "tier": "national"}, {"name": "WTKR (CBS)", "logo": "cbs-affiliate", "n": 1, "tier": "national"}, {"name": "Washington Examiner", "logo": "examiner", "n": 1, "tier": "national"}, {"name": "RTVI (Russian-language TV, New York)", "logo": "rtvi", "n": 5, "tier": "international"}, {"name": "Al Arabiya", "logo": "alarabiya", "n": 2, "tier": "international"}, {"name": "AInvest", "logo": "ainvest", "n": 1, "tier": "international"}, {"name": "ARD (German public radio)", "logo": "ard", "n": 1, "tier": "international"}, {"name": "Alaraby TV", "logo": "alaraby", "n": 1, "tier": "international"}, {"name": "Assets (Austria)", "logo": "assets", "n": 1, "tier": "international"}, {"name": "Coin Rivet", "logo": "coinrivet", "n": 1, "tier": "international"}, {"name": "Correio Braziliense", "logo": "correio", "n": 1, "tier": "international"}, {"name": "Der Standard / St. Galler Tagblatt", "logo": "derstandard", "n": 1, "tier": "international"}, {"name": "Die Presse", "logo": "diepresse", "n": 1, "tier": "international"}, {"name": "EFN", "logo": "efn", "n": 1, "tier": "international"}, {"name": "FinTech TV", "logo": "fintechtv", "n": 1, "tier": "international"}, {"name": "Frankfurter Allgemeine Zeitung", "logo": "faz", "n": 1, "tier": "international"}, {"name": "MoneySense (Canada)", "logo": "moneysense", "n": 1, "tier": "international"}, {"name": "Phoenix TV", "logo": "phoenix", "n": 1, "tier": "international"}, {"name": "Republica (Nepal)", "logo": "republica", "n": 1, "tier": "international"}, {"name": "Sky News Arabia", "logo": "skynewsarabia", "n": 1, "tier": "international"}, {"name": "The New Arab", "logo": "newarab", "n": 1, "tier": "international"}, {"name": "WFXR (FOX)", "logo": "fox-affiliate", "n": 16, "tier": "regional"}, {"name": "710 KNUS Denver", "logo": "knus", "n": 11, "tier": "regional"}, {"name": "WDBJ7 (CBS Roanoke)", "logo": "cbs-affiliate", "n": 9, "tier": "regional"}, {"name": "WSLS 10", "logo": "wsls", "n": 9, "tier": "regional"}, {"name": "WSET (ABC)", "logo": "abc-affiliate", "n": 7, "tier": "regional"}, {"name": "WRIC (ABC)", "logo": "abc-affiliate", "n": 4, "tier": "regional"}, {"name": "WJLA (ABC)", "logo": "abc-affiliate", "n": 3, "tier": "regional"}, {"name": "WVEC (ABC)", "logo": "abc-affiliate", "n": 3, "tier": "regional"}, {"name": "Michigan Public Radio", "logo": "michiganradio", "n": 2, "tier": "regional"}, {"name": "WAVY (NBC)", "logo": "nbc-affiliate", "n": 2, "tier": "regional"}, {"name": "Atlanta News First", "logo": "wanf", "n": 1, "tier": "regional"}, {"name": "Battle Creek Enquirer", "logo": "bce", "n": 1, "tier": "regional"}, {"name": "Cardinal News", "logo": "cardinalnews", "n": 1, "tier": "regional"}, {"name": "Detroit Metro Times", "logo": "metrotimes", "n": 1, "tier": "regional"}, {"name": "MLive", "logo": "mlive", "n": 1, "tier": "regional"}, {"name": "MinnPost", "logo": "minnpost", "n": 1, "tier": "regional"}, {"name": "Technical.ly", "logo": "technically", "n": 1, "tier": "regional"}, {"name": "WBTV (CBS Charlotte)", "logo": "cbs-affiliate", "n": 1, "tier": "regional"}, {"name": "WFLD (FOX)", "logo": "fox-affiliate", "n": 1, "tier": "regional"}, {"name": "WMAL (Washington, DC)", "logo": "wmal", "n": 1, "tier": "regional"}, {"name": "WOAY", "logo": "woay", "n": 1, "tier": "regional"}, {"name": "WRVA News Radio", "logo": "wrva", "n": 1, "tier": "regional"}, {"name": "WWL New Orleans", "logo": "wwl", "n": 1, "tier": "regional"}, {"name": "Virginia Tech News", "logo": "vt", "n": 13, "tier": "state"}, {"name": "Virginia Business", "logo": "vabusiness", "n": 7, "tier": "state"}, {"name": "Dogwood", "logo": "dogwood", "n": 1, "tier": "state"}, {"name": "Virginia Free Press", "logo": "virginiafreepress", "n": 1, "tier": "state"}, {"name": "WFIR", "logo": "wfir", "n": 17, "tier": "local"}, {"name": "Augusta Free Press", "logo": "augustafreepress", "n": 2, "tier": "local"}, {"name": "The Roanoke Times", "logo": "roanoke", "n": 2, "tier": "local"}, {"name": "Northern Virginia Daily", "logo": "nvdaily", "n": 1, "tier": "local"}, {"name": "The Goshen News", "logo": "goshen", "n": 1, "tier": "local"}, {"name": "The Roanoke Star", "logo": "roanokestar", "n": 1, "tier": "local"}, {"name": "Whiterock Locators", "logo": "whiterock", "n": 1, "tier": "local"}];
+window.OUTLETS = [{"name": "The Wall Street Journal", "logo": "wsj", "n": 2, "tier": "national"}, {"name": "The Washington Post", "logo": "wapo", "n": 2, "tier": "national"}, {"name": "TIME", "logo": "time", "n": 2, "tier": "national"}, {"name": "Newsweek", "logo": "newsweek", "n": 2, "tier": "national"}, {"name": "CNN", "logo": "cnn", "n": 5, "tier": "national"}, {"name": "CBS News", "logo": "cbs", "n": 2, "tier": "national"}, {"name": "ABC News", "logo": "abc", "n": 2, "tier": "national"}, {"name": "Associated Press", "logo": "ap", "n": 1, "tier": "national"}, {"name": "Marketplace", "logo": "marketplace", "n": 5, "tier": "national"}, {"name": "NPR / RadioIQ", "logo": "npr", "n": 8, "tier": "national"}, {"name": "The Guardian", "logo": "guardian", "n": 2, "tier": "national"}, {"name": "POLITICO", "logo": "politico", "n": 2, "tier": "national"}, {"name": "Bloomberg", "logo": "bloomberg", "n": 1, "tier": "national"}, {"name": "Asharq Bloomberg", "logo": "bloomberg", "n": 3, "tier": "international"}, {"name": "Al Jazeera", "logo": "aljazeera", "n": 2, "tier": "international"}, {"name": "DW", "logo": "dw", "n": 1, "tier": "international"}, {"name": "South China Morning Post", "logo": "scmp", "n": 1, "tier": "international"}, {"name": "The Hill / NewsNation", "logo": "thehill", "n": 3, "tier": "national"}, {"name": "New York Post", "logo": "nypost", "n": 1, "tier": "national"}, {"name": "Bloomberg Businessweek", "logo": "businessweek", "n": 1, "tier": "national"}, {"name": "Fortune", "logo": "fortune", "n": 1, "tier": "national"}, {"name": "Christian Science Monitor", "logo": "csm", "n": 1, "tier": "national"}, {"name": "UPI", "logo": "upi", "n": 1, "tier": "national"}, {"name": "Yahoo News", "logo": "yahoo", "n": 2, "tier": "national"}, {"name": "Kiplinger", "logo": "kiplinger", "n": 1, "tier": "national"}, {"name": "Business Insider", "logo": "bi", "n": 1, "tier": "national"}, {"name": "Money", "logo": "money", "n": 1, "tier": "national"}, {"name": "FOX News", "logo": "fox", "n": 3, "tier": "national"}, {"name": "FOX 5 DC", "logo": "fox5", "n": 36, "tier": "regional"}, {"name": "WTOP", "logo": "wtop", "n": 2, "tier": "regional"}, {"name": "KNX News 97.1 Los Angeles", "logo": "knx", "n": 7, "tier": "regional"}, {"name": "WUSA9 (CBS)", "logo": "cbs-affiliate", "n": 4, "tier": "national"}, {"name": "Newswise", "logo": "newswise", "n": 3, "tier": "national"}, {"name": "WalletHub", "logo": "wallethub", "n": 3, "tier": "national"}, {"name": "Earnest", "logo": "earnest", "n": 2, "tier": "national"}, {"name": "NerdWallet", "logo": "nerdwallet", "n": 2, "tier": "national"}, {"name": "Agri-View", "logo": "agriview", "n": 1, "tier": "national"}, {"name": "American Banker", "logo": "americanbanker", "n": 1, "tier": "national"}, {"name": "CNBC", "logo": "cnbc", "n": 1, "tier": "national"}, {"name": "Circa", "logo": "circa", "n": 1, "tier": "national"}, {"name": "Commercial Observer", "logo": "commercialobserver", "n": 1, "tier": "national"}, {"name": "Forward Pathway", "logo": "fp", "n": 1, "tier": "national"}, {"name": "Futurity", "logo": "futurity", "n": 1, "tier": "national"}, {"name": "HUD PD&R Edge", "logo": "hud", "n": 1, "tier": "national"}, {"name": "Inman", "logo": "inman", "n": 1, "tier": "national"}, {"name": "Investment Watch Blog", "logo": "investmentwatch", "n": 1, "tier": "national"}, {"name": "More Perfect Union", "logo": "mpu", "n": 1, "tier": "national"}, {"name": "NBC", "logo": "nbc", "n": 1, "tier": "national"}, {"name": "Nexstar Media Wire", "logo": "nexstar", "n": 1, "tier": "national"}, {"name": "Public News Service", "logo": "pns", "n": 1, "tier": "national"}, {"name": "Reckon.news", "logo": "reckon", "n": 1, "tier": "national"}, {"name": "Tax Policy Center", "logo": "tpc", "n": 1, "tier": "national"}, {"name": "The Current", "logo": "thecurrent", "n": 1, "tier": "national"}, {"name": "The New Republic", "logo": "newrepublic", "n": 1, "tier": "national"}, {"name": "WTKR (CBS)", "logo": "cbs-affiliate", "n": 1, "tier": "national"}, {"name": "Washington Examiner", "logo": "examiner", "n": 1, "tier": "national"}, {"name": "RTVI (Russian-language TV, New York)", "logo": "rtvi", "n": 5, "tier": "international"}, {"name": "Al Arabiya", "logo": "alarabiya", "n": 2, "tier": "international"}, {"name": "AInvest", "logo": "ainvest", "n": 1, "tier": "international"}, {"name": "ARD (German public radio)", "logo": "ard", "n": 1, "tier": "international"}, {"name": "Alaraby TV", "logo": "alaraby", "n": 1, "tier": "international"}, {"name": "Assets (Austria)", "logo": "assets", "n": 1, "tier": "international"}, {"name": "Coin Rivet", "logo": "coinrivet", "n": 1, "tier": "international"}, {"name": "Correio Braziliense", "logo": "correio", "n": 1, "tier": "international"}, {"name": "Der Standard / St. Galler Tagblatt", "logo": "derstandard", "n": 1, "tier": "international"}, {"name": "Die Presse", "logo": "diepresse", "n": 1, "tier": "international"}, {"name": "EFN", "logo": "efn", "n": 1, "tier": "international"}, {"name": "FinTech TV", "logo": "fintechtv", "n": 1, "tier": "international"}, {"name": "Frankfurter Allgemeine Zeitung", "logo": "faz", "n": 1, "tier": "international"}, {"name": "MoneySense (Canada)", "logo": "moneysense", "n": 1, "tier": "international"}, {"name": "Phoenix TV", "logo": "phoenix", "n": 1, "tier": "international"}, {"name": "Republica (Nepal)", "logo": "republica", "n": 1, "tier": "international"}, {"name": "Sky News Arabia", "logo": "skynewsarabia", "n": 1, "tier": "international"}, {"name": "The New Arab", "logo": "newarab", "n": 1, "tier": "international"}, {"name": "WFXR (FOX)", "logo": "fox-affiliate", "n": 16, "tier": "regional"}, {"name": "710 KNUS Denver", "logo": "knus", "n": 11, "tier": "regional"}, {"name": "WDBJ7 (CBS Roanoke)", "logo": "cbs-affiliate", "n": 9, "tier": "regional"}, {"name": "WSLS 10", "logo": "wsls", "n": 9, "tier": "regional"}, {"name": "WSET (ABC)", "logo": "abc-affiliate", "n": 7, "tier": "regional"}, {"name": "WRIC (ABC)", "logo": "abc-affiliate", "n": 4, "tier": "regional"}, {"name": "WJLA (ABC)", "logo": "abc-affiliate", "n": 3, "tier": "regional"}, {"name": "WVEC (ABC)", "logo": "abc-affiliate", "n": 3, "tier": "regional"}, {"name": "Michigan Public Radio", "logo": "michiganradio", "n": 2, "tier": "regional"}, {"name": "WAVY (NBC)", "logo": "nbc-affiliate", "n": 2, "tier": "regional"}, {"name": "Atlanta News First", "logo": "wanf", "n": 1, "tier": "regional"}, {"name": "Battle Creek Enquirer", "logo": "bce", "n": 1, "tier": "regional"}, {"name": "Cardinal News", "logo": "cardinalnews", "n": 1, "tier": "regional"}, {"name": "Detroit Metro Times", "logo": "metrotimes", "n": 1, "tier": "regional"}, {"name": "MLive", "logo": "mlive", "n": 1, "tier": "regional"}, {"name": "MinnPost", "logo": "minnpost", "n": 1, "tier": "regional"}, {"name": "Technical.ly", "logo": "technically", "n": 1, "tier": "regional"}, {"name": "WBTV (CBS Charlotte)", "logo": "cbs-affiliate", "n": 1, "tier": "regional"}, {"name": "WFLD (FOX)", "logo": "fox-affiliate", "n": 1, "tier": "regional"}, {"name": "WMAL (Washington, DC)", "logo": "wmal", "n": 1, "tier": "regional"}, {"name": "WOAY", "logo": "woay", "n": 1, "tier": "regional"}, {"name": "WRVA News Radio", "logo": "wrva", "n": 1, "tier": "regional"}, {"name": "WWL New Orleans", "logo": "wwl", "n": 1, "tier": "regional"}, {"name": "Virginia Tech News", "logo": "vt", "n": 13, "tier": "state"}, {"name": "Virginia Business", "logo": "vabusiness", "n": 7, "tier": "state"}, {"name": "Dogwood", "logo": "dogwood", "n": 1, "tier": "state"}, {"name": "Virginia Free Press", "logo": "virginiafreepress", "n": 1, "tier": "state"}, {"name": "WFIR", "logo": "wfir", "n": 17, "tier": "local"}, {"name": "Augusta Free Press", "logo": "augustafreepress", "n": 2, "tier": "local"}, {"name": "The Roanoke Times", "logo": "roanoke", "n": 2, "tier": "local"}, {"name": "Northern Virginia Daily", "logo": "nvdaily", "n": 1, "tier": "local"}, {"name": "The Goshen News", "logo": "goshen", "n": 1, "tier": "local"}, {"name": "The Roanoke Star", "logo": "roanokestar", "n": 1, "tier": "local"}, {"name": "Whiterock Locators", "logo": "whiterock", "n": 1, "tier": "local"}];
 window.TOPIC_LABELS = {"trade": "Trade & tariffs", "money": "The Fed & money", "prices": "Prices & cost of living", "jobs": "Jobs & the economy", "markets": "Markets & new finance", "housing": "Housing", "gov": "Government & budgets", "world": "Global affairs & energy"};
 window.TYPE_LABELS = {"tv": "Television", "radio": "Radio", "print": "Print", "online": "Online", "podcast": "Podcast"};
 window.BAND = [{"slug": "wsj", "name": "The Wall Street Journal", "logos": ["wsj"], "wm": true}, {"slug": "wapo", "name": "The Washington Post", "logos": ["wapo"], "wm": true}, {"slug": "time", "name": "TIME", "logos": ["time"], "wm": true}, {"slug": "newsweek", "name": "Newsweek", "logos": ["newsweek"], "wm": true}, {"slug": "cnn", "name": "CNN", "logos": ["cnn"], "wm": true}, {"slug": "cbs", "name": "CBS", "logos": ["cbs", "cbs-affiliate"], "wm": true}, {"slug": "abc", "name": "ABC", "logos": ["abc", "abc-affiliate"], "wm": true}, {"slug": "ap", "name": "Associated Press", "logos": ["ap"], "wm": true}, {"slug": "politico", "name": "POLITICO", "logos": ["politico"], "wm": true}, {"slug": "thehill", "name": "The Hill", "logos": ["thehill"], "wm": true}, {"slug": "guardian", "name": "The Guardian", "logos": ["guardian"], "wm": true}, {"slug": "aljazeera", "name": "Al Jazeera", "logos": ["aljazeera"], "wm": true}, {"slug": "dw", "name": "DW", "logos": ["dw"], "wm": true}, {"slug": "npr", "name": "NPR", "logos": ["npr"], "wm": true}, {"slug": "marketplace", "name": "Marketplace", "logos": ["marketplace"], "wm": true}, {"slug": "fox5", "name": "FOX 5 DC", "logos": ["fox5"], "wm": true}];

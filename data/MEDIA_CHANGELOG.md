@@ -248,3 +248,12 @@ would have needed one approval per domain). No URL was confirmed dead, so none w
 - **Follow-up, same evening (David's answers):** WKAR row `x-2014-07-10-npr` re-dated 10 → 30 Jul 2014 and Michigan
   Public row `x-2014-09-15-npr` re-dated 15 → 16 Sep 2014, to the page dates (ids kept). The Politico Pro row was
   **not** switched to E&E News: the E&E piece of 21 Apr 2026 does not mention him, so it is not the same article.
+
+## 4 Dec 2026 — email evidence pass (David's decisions)
+
+- Dropped three rows that rested on a request email with no confirmation in David's VT Outlook: `x-2026-08-12-knx`
+  (KNX, CPI), `x-2026-04-15-wfir` (WFIR, gas prices) and `x-2026-03-30-cnn` (CNN Business, Trump's economy).
+- Dropped `x-2024-10-23-cnn` (CNN, 23 Oct 2024): David says it did not happen. Do not re-add it.
+- Added `3602713` (WFIR News Roanoke, 14 Nov 2024, Gene Marrano): taped phone interview on why voters didn't share the
+  top-line economic optimism; booked by email 13 Nov 2024; entered in Elements with the same id; no URL.
+- KNX requests of 6 and 10 Jun 2025 were declined by David; no row.
