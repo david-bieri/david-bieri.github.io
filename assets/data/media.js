@@ -2661,12 +2661,11 @@ window.MEDIA = [
   "outlet": "FOX 5 DC",
   "logo": "fox5",
   "program": "FOX 5 DC News at 10 p.m. (live)",
-  "title": "FOX 5 DC News at 10 p.m. (live)",
+  "title": "Buy now, pay later apps and the risk of consumer debt",
   "type": "tv",
-  "topic": "jobs",
+  "topic": "money",
   "scope": "National",
-  "tier": "regional",
-  "weak": true
+  "tier": "regional"
  },
  {
   "id": "x-2022-06-24-bloomberg",
