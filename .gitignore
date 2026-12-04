@@ -7,3 +7,6 @@
 
 # tasteskill checker scratch
 .taste-skill/
+
+# Python wheels (e.g. a Playwright install); never commit them, Pages would serve them
+*.whl
