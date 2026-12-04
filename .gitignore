@@ -10,3 +10,7 @@
 
 # Python wheels (e.g. a Playwright install); never commit them, Pages would serve them
 *.whl
+
+# Elements reconciliation report (carries names from the export)
+elements-report*.md
+__pycache__/
