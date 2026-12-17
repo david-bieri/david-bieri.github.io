@@ -17,16 +17,31 @@
      so they are left out of this pass. */
   Array.prototype.forEach.call(document.querySelectorAll('a[target="_blank"]:not(.tv-link)'), function (a) { if (!a.querySelector(".sr-only")) a.insertAdjacentHTML("beforeend", NEWTAB); });
 
-  /* A third-party player (youtube-nocookie / Vimeo dnt) or a direct video, built only on a click. */
-  function makeVideo(v, title) {
+  /* A third-party player (youtube-nocookie / Vimeo dnt) or a direct video, built only on a click.
+     A self-hosted video takes the row's .vtt transcript as its captions track (the file host must send CORS). */
+  function makeVideo(v, title, captions) {
     var el;
-    if (v.src) { el = document.createElement("video"); el.controls = true; el.autoplay = true; el.src = v.src; if (title) el.setAttribute("aria-label", "Video: " + title); }
+    if (v.src) {
+      el = document.createElement("video"); el.controls = true; el.autoplay = true; el.preload = "metadata"; el.playsInline = true;
+      if (captions && /\.vtt(\?|$)/i.test(captions)) {
+        el.crossOrigin = "anonymous";
+        var tr = document.createElement("track"); tr.kind = "captions"; tr.srclang = "en"; tr.label = "English"; tr.src = captions; tr.default = true;
+        el.appendChild(tr);
+      }
+      el.src = v.src; if (title) el.setAttribute("aria-label", "Video: " + title);
+    }
     else {
       el = document.createElement("iframe");
       el.src = v.yt ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.yt) + "?autoplay=1&rel=0" + (v.start ? "&start=" + v.start : "")
                     : "https://player.vimeo.com/video/" + encodeURIComponent(v.vimeo) + "?autoplay=1&dnt=1";
       el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; el.allowFullscreen = true; el.title = title ? "Video: " + title : "Video player";
     }
+    return el;
+  }
+  /* A native audio player for a self-hosted clip (media.david-bieri.com), built only on a click. */
+  function makeAudio(src, title) {
+    var el = document.createElement("audio"); el.controls = true; el.autoplay = true; el.preload = "metadata"; el.src = src;
+    if (title) el.setAttribute("aria-label", "Audio: " + title);
     return el;
   }
 
@@ -192,7 +207,9 @@
       if (prog) main += '<div class="arc-p">' + esc(prog) + '</div>';
       if (m.quote) main += '<div class="arc-q">“' + esc(m.quote) + '”</div>';
       var k = '<span class="arc-type">' + esc(TY[m.type] || m.type) + '</span>';
+      if (m.audio || (m.video && m.video.src)) { var w = m.audio ? "Listen" : "Watch"; k += '<button type="button" class="arc-play" data-id="' + esc(m.id) + '" aria-label="' + w + ' here: ' + esc(t) + '">' + w + ' here</button>'; }
       if ((m.video || m.audio) && m.url) k += '<a class="arc-do" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (VERB[m.type] || "Read") + NEWTAB + '</a>';
+      if (m.transcript) k += '<a class="arc-do" href="' + esc(m.transcript) + '">Transcript</a>';
       return '<li class="arc-row"><span class="arc-d">' + esc(dayMon(m.date)) + '</span><div class="arc-main">' + main + '</div><span class="arc-k">' + k + '</span></li>';
     }
     function arcYears(rows, openAll, full) {   /* openAll: every year open (a cut or filtered list); otherwise the latest year only. full: the uncut list, so a year's count is its total, not the rows shown */
@@ -345,7 +362,7 @@
     Array.prototype.forEach.call(lb.querySelectorAll("[data-close]"), function (el) { el.addEventListener("click", closeLB); });
     lbAction.addEventListener("click", function (e) {
       if (!e.target.closest(".lb-play")) return;
-      var m = byId(lbTiles[lbIdx].getAttribute("data-id")), v = makeVideo(m.video, dtitle(m));
+      var m = byId(lbTiles[lbIdx].getAttribute("data-id")), v = makeVideo(m.video, dtitle(m), m.transcript);
       lbStage.innerHTML = ""; lbStage.appendChild(v);
       lbAction.innerHTML = m.url ? '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + (VERB[m.type] || "Watch") + ' at ' + esc(m.outlet) + NEWTAB + '</a>' : "";
       v.setAttribute("tabindex", "0"); v.focus();   /* keyboard users land on the player and can pause or mute it */
@@ -364,8 +381,15 @@
     page.addEventListener("click", function (e) {
       var play = e.target.closest(".tv-play");
       if (play) {
-        e.preventDefault(); var pm = byId(play.getAttribute("data-id")), fig = play.closest(".shot"), pv = makeVideo(pm.video, dtitle(pm));
+        e.preventDefault(); var pm = byId(play.getAttribute("data-id")), fig = play.closest(".shot"), pv = makeVideo(pm.video, dtitle(pm), pm.transcript);
         fig.innerHTML = ""; fig.appendChild(pv); pv.setAttribute("tabindex", "0"); pv.focus(); return;
+      }
+      var ap = e.target.closest(".arc-play");
+      if (ap) {
+        var am = byId(ap.getAttribute("data-id")), main = ap.closest(".arc-row").querySelector(".arc-main"), at = dtitle(am);
+        var pl = am.audio ? makeAudio(am.audio, at) : makeVideo(am.video, at, am.transcript);
+        var box = document.createElement("div"); box.className = "arc-player"; box.appendChild(pl); main.appendChild(box);
+        ap.remove(); pl.focus(); return;
       }
       var tile = e.target.closest(".tv-tile");
       if (tile && mosaic.contains(tile)) {

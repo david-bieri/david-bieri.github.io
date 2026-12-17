@@ -38,11 +38,15 @@ Columns (conventions as of the 17 Nov 2026 consolidation; see data/MEDIA_CHANGEL
               (youtube.com/watch?v=…&t=…, youtu.be/…, youtube.com/live/…, vimeo.com/…) or a direct https URL to an
               .mp4/.webm file. Left blank, a YouTube link in `url` is used automatically (the outlet's own upload).
               Never point this at a file in this repo: GitHub rejects files over 100 MB and Pages sites are capped at 1 GB.
-  audio       optional; direct https URL to an .mp3/.m4a (or assets/media/… path for a small file, < 10 MB)
+  audio       optional; plays on the page (native player, loaded only when the visitor clicks Listen here). A direct
+              https URL to an .mp3/.m4a/.aac/.ogg/.opus file, normally https://media.david-bieri.com/clips/<id>.m4a
+              (Cloudflare R2), or an assets/media/… path for a small file (< 10 MB).
   poster      optional still for the appearance: assets/media/posters/<id>.jpg (1280x720, 16:9, < 200 KB) or https URL.
               Used by the video player when the row has a `video`, and by the On air row on media.html either way.
               Leave the network logo and caption in so the still credits itself. A local path that does not exist fails the build.
-  transcript  optional; assets/media/transcripts/<id>.txt or https URL, shown as a "Transcript" link
+  transcript  optional; assets/media/transcripts/<id>.txt, or an https URL to a .txt or WebVTT .vtt file, shown as a
+              "Transcript" link. A .vtt also becomes the captions track of a self-hosted (.mp4/.webm) video; it must be
+              served with CORS for www.david-bieri.com (the R2 bucket's CORS policy does this).
   notes       provenance and anything else; not rendered. "merged duplicate <id>" records a consolidation.
 """
 import csv, html, json, os, re, sys
@@ -134,6 +138,10 @@ for r in rows:
         if val:
             if not val.startswith("https://") and not os.path.exists(os.path.join(ROOT, val)):
                 sys.exit(f"Row {r['id']}: {k} file not found: {val}")
+            if k == "audio" and not re.search(r"\.(mp3|m4a|aac|ogg|opus)(\?|$)", val, re.I):
+                sys.exit(f"Row {r['id']}: audio must be a direct .mp3/.m4a/.aac/.ogg/.opus file: {val}")
+            if k == "transcript" and not re.search(r"\.(txt|vtt)(\?|$)", val, re.I):
+                sys.exit(f"Row {r['id']}: transcript must be a .txt or .vtt file: {val}")
             m[k] = val
     media.append(m)
 
@@ -326,8 +334,15 @@ def arc_row(m):
     if m.get("quote"):
         main += f'<div class="arc-q">“{E(m["quote"])}”</div>'
     k = f'<span class="arc-type">{E(TYPE_LABELS.get(m["type"], m["type"]))}</span>'
+    if m.get("audio") or (m.get("video") or {}).get("src"):
+        # A clip hosted by us (media.david-bieri.com or this repo) plays in the row; the player is built on click.
+        word = "Listen" if m.get("audio") else "Watch"
+        k += (f'<button type="button" class="arc-play" data-id="{E(m["id"])}" '
+              f'aria-label="{word} here: {E(t)}">{word} here</button>')
     if (m.get("video") or m.get("audio")) and m.get("url"):
         k += f'<a class="arc-do" href="{E(m["url"])}" target="_blank" rel="noopener">{VERB.get(m["type"], "Read")}</a>'
+    if m.get("transcript"):
+        k += f'<a class="arc-do" href="{E(m["transcript"])}">Transcript</a>'
     return (f'<li class="arc-row"><span class="arc-d">{E(day_mon(m["date"]))}</span>'
             f'<div class="arc-main">{main}</div><span class="arc-k">{k}</span></li>')
 
