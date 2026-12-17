@@ -371,6 +371,11 @@ button.btn.ghost { border: 1px solid var(--ink); }
 .arc-k { font-family: var(--sans); font-size: .8rem; color: var(--ink-3); white-space: nowrap; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
 .arc-do { color: var(--link); text-decoration: none; }
 .arc-do:hover { text-decoration: underline; }
+.arc-play { font: inherit; color: var(--link); background: none; border: 0; padding: 10px 0; cursor: pointer; text-align: inherit; }
+.arc-play:hover { text-decoration: underline; }
+.arc-player { margin-top: 10px; }
+.arc-player audio { display: block; width: 100%; max-width: 32rem; }
+.arc-player video { display: block; width: 100%; max-width: 40rem; aspect-ratio: 16 / 9; background: #000; }
 .arc-empty { padding: 24px 0; color: var(--ink-2); font-family: var(--sans); }
 .arc-empty .mb-clear { margin-left: 0; }
 .arc-more-p { margin: 0; padding: 18px 0 8px; border-top: 1px solid var(--rule); }
