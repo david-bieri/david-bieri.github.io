@@ -264,3 +264,11 @@ would have needed one approval per domain). No URL was confirmed dead, so none w
   export needed). Rows deliberately not in Elements keep their `x-` id: the reposts (`x-2026-04-13-newswise`,
   `x-2026-03-26-futurity`, `x-2025-04-04-newswise`, `x-2024-09-13-newswise`), the FAZ op-ed (`x-2025-11-15-faz`) and
   `x-2026-03-25-abc-affiliate` (WSET), which Elements already holds as `3430872` dated 2 Mar 2026.
+
+## 29 Dec 2026 — forwarded booking emails checked against the list
+
+- Restored `x-2026-08-12-knx` (KNX, July CPI) and added `x-2026-08-12-fox-affiliate` (FOX 32 Chicago, betting on
+  wildfires): David confirmed both ran on 4 Dec 2026, after the KNX row had been dropped that day. No clip links found.
+- Gray TV DC bureau, 15 Oct 2026, is `3602685` (WBTV, 24 Oct): same reporter, so no new row; interviewer filled in.
+- The Hill, Oct 2026, is `3602682`; the NPR podcast call of Apr 2026 was background for the Throughline episode,
+  `3485462`. No new rows.
